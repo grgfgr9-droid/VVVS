@@ -1,0 +1,58 @@
+Locales['en'] = {
+    -- notifications
+    ['chair_occupied'] = 'Ce siège est occupé.',
+    ['no_react'] = 'Vous n\'avez pas répondu au croupier à temps, vous avez passé votre tour.',
+    ['no_bet_input'] = 'Vous n\'avez pas défini de valeur de mise.',
+    ['not_enough_chips'] = 'Vous n\'avez pas assez de jetons.',
+    ['not_enough_chips_next'] = 'Vous n\'avez pas assez de jetons pour parier sur la Paire Plus, car vous n\'auriez pas assez de jetons pour jouer.',
+    ['not_enough_chips_third'] = 'Vous ne pouvez pas miser ce montant car vous n\'aurez pas assez pour jouer votre main.',
+    ['not_enough_chips_toplay'] = 'Vous n\'avez pas assez de jetons pour jouer !',
+    ['already_betted']= 'Vous avez déjà parié.',
+    ['lose'] = 'Vous avez perdu !',
+    -- formatted notif
+    ['dealer_not_qual'] = 'Égalité.\nLe croupier ne s\'est pas qualifié.\nVous récupérez %s jetons.',
+    ['dealer_not_qual_ante'] = 'Égalité.\nLe croupier ne s\'est pas qualifié.\nVous récupérez %s jetons. (Multiplicateur Ante : x%s)',
+    ['player_won_ante'] = 'Votre main a gagné !\nVous gagnez %s jetons. (Multiplicateur Ante : x%s)',
+    ['player_won'] = 'Votre main a gagné !\nVous gagnez %s jetons.',
+    ['pair_won'] = 'Vous avez gagné %s jetons avec votre pari Paire Plus ! (Multiplicateur Paire : x%s)',
+    -- hud
+    -- ['current_bet_input'] = 'MISE :',
+    -- ['current_player_chips'] = 'JETONS :',
+    -- ['table_min_max'] = 'MIN/MAX :',
+    -- ['remaining_time'] = 'TEMPS :',
+    -- top left
+    ['waiting_for_players'] = 'En attente de joueurs...',
+    ['clearing_table'] = 'Nettoyage de la table...</br>La prochaine partie commence bientôt.',
+    ['dealer_showing_hand'] = 'Le croupier montre sa main.',
+    ['players_showing_hands'] = 'Révélation des mains des joueurs...',
+    ['dealing_cards'] = 'Distribution des cartes...',
+    -- inputs
+    ['fold_cards'] = 'Se coucher',
+    ['play_cards'] = 'Jouer',
+    ['leave_game'] = 'Quitter',
+    ['raise_bet'] = 'Miser +',
+    ['reduce_bet'] = 'Miser -',
+    ['custom_bet'] = 'Mise perso',
+    ['place_bet'] = 'Confirmer',
+    ['place_pair_bet'] = 'Pari Paire Plus',
+    -- gtao ui
+    -- ['tcp'] = '<C>[Aquiver]</C> ~b~Three Card Poker',
+    -- ['sit_down_table'] = '~h~<C>Jouer</C> ~b~Three Card Poker',
+    -- ['description'] = 'Description du jeu',
+    -- ['desc_1'] = 'TCP_DIS1', -- this is Rockstar Setuped default, this will automaticly change if you are using german language etc.
+    -- ['desc_2'] = 'TCP_DIS2',
+    -- ['desc_3'] = 'TCP_DIS3',
+    -- ['description_info'] = 'Comment fonctionne le jeu ?',
+    -- ['rule_1'] = 'TCP_RULE_1',
+    -- ['rule_2'] = 'TCP_RULE_2',
+    -- ['rule_3'] = 'TCP_RULE_3',
+    -- ['rule_4'] = 'TCP_RULE_4',
+    -- ['rule_5'] = 'TCP_RULE_5',
+    -- ['rule_header_1'] = 'TCP_RULE_1T',
+    -- ['rule_header_2'] = 'TCP_RULE_2T',
+    -- ['rule_header_3'] = 'TCP_RULE_3T',
+    -- ['rule_header_4'] = 'TCP_RULE_4T',
+    -- ['rule_header_5'] = 'TCP_RULE_5T',
+    -- ['rules'] = 'Règles du jeu',
+    -- ['rules_info'] = 'Règles du jeu ou tout ce que vous devez savoir.'
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>BurgerShot</title>
+  </head>
+<body>
+  <div id="app" class="overlay hidden" style="display:none">
+    <div class="panel" id="appPanel">
+      <div class="kiosk-layout">
+        <div class="kiosk-sidebar">
+          <div class="brand">BurgerShot</div>
+          <div class="menu-vertical">
+            <div class="menu-title">Menu</div>
+            <ul id="categories" class="categories"></ul>
+          </div>
+        </div>
+        <div class="kiosk-main">
+          <div class="top-actions">
+            <button id="close" class="top-close">Fermer</button>
+          </div>
+          <div id="items" class="items"></div>
+          <div class="vsummary">
+            <div id="basket" class="basket"></div>
+            <div class="basket-total"><span>Total</span><span id="total">0$</span></div>
+            <button id="order" class="buy">Commander</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="ordersApp" class="overlay hidden" style="display:none">
+    <div class="panel panel-orders">
+      <div class="topbar">
+        <div class="brand">BurgerShot</div>
+        <button id="ordersClose" class="top-close">Fermer</button>
+      </div>
+      <div class="vcontent">
+        <div class="menu-title">Commandes</div>
+        <div class="orders-toolbar">
+          <div class="filters">
+            <button class="ordf active" data-filter="all">Tous</button>
+          </div>
+          <div class="actions">
+            <input id="ordersSearch" class="search" type="text" placeholder="Recherche article..." />
+            <button id="ordersRefresh" class="refresh">Actualiser</button>
+          </div>
+        </div>
+        <div id="ordersList" class="orders"></div>
+      </div>
+    </div>
+  </div>
+  <div id="ticketApp" class="overlay hidden" style="display:none">
+    <div class="ticket-paper" id="ticketPaper">
+        <div class="ticket-header">
+            <h1 id="ticketMethod">CB 80</h1>
+            <div class="ticket-brand">BurgerShot</div>
+            <div class="ticket-address">
+                Vinewood Blvd<br>
+                Los Santos, SA 90025<br>
+                Tel: 555-0192
+            </div>
+            <div class="ticket-meta">
+                <div>Caissier: Kiosk #1</div>
+                <div id="ticketDate">01/01/2026 12:00</div>
+                <div id="ticketNum">CMD #80</div>
+            </div>
+        </div>
+        <div class="ticket-body">
+            <div class="ticket-table-header">
+                <span>QTE</span>
+                <span>PRODUIT</span>
+                <span>PRIX</span>
+            </div>
+            <div id="ticketItems" class="ticket-items">
+                <!-- Items here -->
+            </div>
+        </div>
+        <div class="ticket-footer">
+            <div class="ticket-total-row">
+                <span>TOTAL (TTC)</span>
+                <span id="ticketTotal">0.00$</span>
+            </div>
+            <div class="ticket-payment-info">
+                <span id="ticketPaymentType">CB</span>
+                <span id="ticketTotal2">0.00$</span>
+            </div>
+            <div class="ticket-taxes">
+                TVA INCL. = 10.00%
+            </div>
+            <div class="ticket-thanks">
+                Merci de votre visite - A bientot<br>
+                www.burgershot.sa
+            </div>
+        </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  </body>
+</html>

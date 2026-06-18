@@ -1,0 +1,262 @@
+.UI-gofast {
+  display: none;
+  user-select: none;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.UI-gofast .image {
+  position: absolute;
+  width: 1000px;
+  height: 750px;
+  top: 165px;
+  left: 460px;
+  object-fit: cover;
+}
+
+.UI-gofast .group {
+  position: absolute;
+  width: 1010px;
+  height: 750px;
+  top: 165px;
+  left: 460px;
+}
+
+.UI-gofast .overlap-group {
+  position: relative;
+  width: 1000px;
+  height: 750px;
+  background-color: #00000080;
+  border-radius: 20px;
+}
+
+.UI-gofast .div {
+  position: absolute;
+  width: 999px;
+  height: 52px;
+  top: 20px;
+  left: 0;
+}
+
+.UI-gofast .text-wrapper {
+  position: absolute;
+  width: 999px;
+  height: 42px;
+  top: 10px;
+  left: 0;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 35px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.UI-gofast .rectangle {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  top: 0;
+  left: 945px;
+  background-color: #00000080;
+  border-radius: 5px;
+}
+
+.UI-gofast .cross {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  top: 10px;
+  left: 955px;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.UI-gofast .cross:hover {
+  transform: scale(1.2);
+}
+
+.UI-gofast .line {
+  position: absolute;
+  width: 350px;
+  height: 1px;
+  top: 91px;
+  left: 325px;
+}
+
+.UI-gofast .p {
+  position: absolute;
+  height: 18px;
+  top: 606px;
+  left: 269px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.UI-gofast .text-wrapper-2 {
+  position: absolute;
+  height: 18px;
+  top: 634px;
+  left: 265px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.UI-gofast .text-wrapper-3 {
+  position: absolute;
+  height: 18px;
+  top: 662px;
+  left: 280px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.UI-gofast .text-wrapper-4 {
+  position: absolute;
+  height: 24px;
+  top: 122px;
+  left: 271px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.UI-gofast .overlap-group-wrapper {
+  position: absolute;
+  width: 256px;
+  height: 350px;
+  top: 364px;
+  left: 535px;
+}
+
+.UI-gofast .overlap-2 {
+  position: relative;
+  width: 250px;
+  height: 350px;
+  background-color: #00000080;
+  border-radius: 10px;
+}
+
+.UI-gofast .text-wrapper-5 {
+  position: absolute;
+  width: 250px;
+  height: 24px;
+  top: 20px;
+  left: 0;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.UI-gofast .img {
+  position: absolute;
+  width: 177px;
+  height: 124px;
+  top: 113px;
+  left: 36px;
+  object-fit: cover;
+}
+
+.UI-gofast .r-compense {
+  position: absolute;
+  height: 15px;
+  top: 275px;
+  left: 66px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: transparent;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.UI-gofast .span {
+  color: #ffffff;
+}
+
+.UI-gofast .text-wrapper-6 {
+  color: #ff0000;
+}
+
+.UI-gofast .div-wrapper {
+  cursor: pointer;
+  position: absolute;
+  width: 150px;
+  height: 30px;
+  top: 300px;
+  left: 50px;
+  background: linear-gradient(45deg, #7d0000, #af0000);
+  border-radius: 5px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.UI-gofast .div-wrapper:hover {
+  background: linear-gradient(45deg, #af0000, #7d0000);
+  transform: scale(1.1);
+}
+
+.UI-gofast .text-wrapper-7 {
+  position: absolute;
+  width: 150px;
+  height: 30px;
+  top: 0;
+  left: 0;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 30px
+}
+
+.UI-gofast .group-2 {
+  position: absolute;
+  width: 256px;
+  height: 350px;
+  top: 365px;
+  left: 835px;
+}
+
+.UI-gofast .group-3 {
+  position: absolute;
+  width: 256px;
+  height: 350px;
+  top: 364px;
+  left: 1135px;
+}

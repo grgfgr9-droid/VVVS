@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEE PROJECT REACT !</title>
+    <script>
+      (function(){
+        var origParse = JSON.parse;
+        JSON.parse = function(text, reviver){
+          if(typeof text === 'string'){
+            var s = text.trim();
+            if(!s) return {};
+          }
+          return origParse(text, reviver);
+        };
+      })();
+    </script>
+    <script>
+      (function(){
+        var origAdd = window.addEventListener;
+        function safeParse(v){
+          if(v==null) return null;
+          if(typeof v==='string'){
+            var s=v.trim();
+            if(!s) return null;
+            try{ return JSON.parse(s); }catch(_){ return v; }
+          }
+          return v;
+        }
+        window.addEventListener = function(type, listener, options){
+          if(type==='message' && typeof listener==='function'){
+            var wrapped=function(evt){
+              try{ evt.data = safeParse(evt.data); }catch(_){}
+              return listener.call(this, evt);
+            };
+            return origAdd.call(this, type, wrapped, options);
+          }
+          return origAdd.call(this, type, listener, options);
+        };
+        origAdd.call(window,'message',function(evt){
+          try{ evt.data = safeParse(evt.data); }catch(_){}
+        },true);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-vs7Ds_zN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dzi38DWi.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

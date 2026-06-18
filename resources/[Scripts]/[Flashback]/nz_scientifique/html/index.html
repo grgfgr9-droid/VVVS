@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="documentContainer" class="document-container">
+        <div class="document-header"> 
+            <div class="document-title">
+                <h1 id="annalyse-title">Rapport d'Analyse de Douille</h1>
+                <p>Laboratoire: Police scientifique</p>
+            </div>
+        </div>
+        
+        <div class="results-section">
+            <h2>Résultats de l'Analyse</h2>
+            
+            <div class="result-item">
+                <span class="result-label" id="diameter-txt">Mesure de diamètre:</span>
+                <span class="result-value" id="diameter">Non identifiée</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label" id="depth-txt">Profondeur de marquage:</span>
+                <span class="result-value" id="depth">Non identifiée</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label" id="material-txt">Matériau:</span>
+                <span class="result-value" id="material">Non identifiée</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label" id="serialNumber-txt">Numéro de série retourné:</span>
+                <span class="result-value" id="serialNumber">Non identifiée</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label" id="analysisDate-txt">Date d'analyse:</span>
+                <span class="result-value" id="analysisDate"></span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label" id="weaponType-txt">Arme identifiée:</span>
+                <span class="result-value" id="weaponType">Non identifiée</span>
+            </div> 
+        </div>
+        
+        <div class="signature">Police Scientifique</div>
+    </div>
+
+    <div id="mainInterface" class="main-interface">
+        <div class="interface-header">
+            <div class="interface-title">Laboratoire Police Scientifique</div>
+            <div class="interface-subtitle">annalyse d'échantillon</div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-label">Analyses en cours</div>
+                <div class="stat-value ongoing" id="ongoingCount">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Résultats prêts</div>
+                <div class="stat-value ready" id="readyCount">0</div>
+            </div>
+        </div>
+
+        <div class="samples-container">
+            <div class="sample-section">
+                <div class="sample-header">
+                    <div class="sample-title shells">Douilles</div>
+                    <div class="sample-count">(<span id="shellCount">0</span>/10)</div>
+                    <div class="sample-time">30s</div>
+                </div>
+                <div class="sample-content" id="shellContent">
+                    <div>Aucun échantillon en attente</div>
+                </div>
+                <button class="add-sample-btn" onclick="addSample('shell')" id="addShellBtn">+</button>
+            </div>
+
+            <div class="sample-section">
+                <div class="sample-header">
+                    <div class="sample-title bullets">Balles</div>
+                    <div class="sample-count">(<span id="bulletCount">0</span>/10)</div>
+                    <div class="sample-time">45s</div>
+                </div>
+                <div class="sample-content" id="bulletContent">
+                    <div>Aucun échantillon en attente</div>
+                </div>
+                <button class="add-sample-btn" onclick="addSample('bullet')" id="addBulletBtn">+</button>
+            </div>
+
+            <div class="sample-section">
+                <div class="sample-header">
+                    <div class="sample-title blood">Échantillons de sang</div>
+                    <div class="sample-count">(<span id="bloodCount">0</span>/10)</div>
+                    <div class="sample-time">60s</div>
+                </div>
+                <div class="sample-content" id="bloodContent">
+                    <div>Aucun échantillon en attente</div>
+                </div>
+                <button class="add-sample-btn" onclick="addSample('blood')" id="addBloodBtn">+</button>
+            </div>
+        </div>
+
+        <div class="actions-section">
+            <div class="actions-title">Actions</div>
+            <div class="actions-buttons">
+                <button class="action-btn retrieve" onclick="retrieveResults()">
+                    Récupérer les résultats ( <span id="retrieveCount">0</span> )
+                </button>
+                <button class="action-btn clear" onclick="clearAll()">Tout effacer</button>
+            </div>
+        </div> 
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div class="overlay-content">
+            <h3 class="overlay-title" id="overlayTitle">Sélectionner les échantillons</h3>
+            <div class="item-list" id="itemList">
+            </div>
+            <div class="overlay-buttons">
+                <button class="btn btn-secondary" onclick="cancelSelection()">Annuler</button>
+                <button class="btn btn-primary" onclick="confirmSelection()">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

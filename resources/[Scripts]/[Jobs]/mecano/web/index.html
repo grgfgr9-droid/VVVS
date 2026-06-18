@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+  }
+  .progress-container {
+    width: 300px;
+    height: 300px;
+    display: none;
+    pointer-events: none;
+  }
+  svg {
+    transform: rotate(90deg);
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .progress-bg {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.3);
+    stroke-width: 100;
+  }
+  .progress-bar {
+    fill: none;
+    stroke: #53127F;
+    stroke-width: 100;
+    stroke-linecap: butt;
+    stroke-dasharray: 2 * 3.1416 * 100;
+    stroke-dashoffset: 2 * 3.1416 * 100;
+    transition: stroke-dashoffset 0.05s linear;
+  }
+</style>
+</head>
+<body>
+<div class="progress-container">
+  <svg>
+    <circle class="progress-bg" cx="150" cy="150" r="100"/>
+    <circle class="progress-bar" cx="150" cy="150" r="100"/>
+  </svg>
+</div>
+
+<script>
+  const progressBar = document.querySelector('.progress-bar');
+  const container = document.querySelector('.progress-container');
+  const radius = 100;
+  const circumference = 2 * Math.PI * radius;
+  progressBar.style.strokeDasharray = circumference;
+  progressBar.style.strokeDashoffset = circumference;
+
+  let totalTime = 5000;
+  const intervalTime = 50;
+  let elapsed = 0;
+
+  function updateProgress() {
+      elapsed += intervalTime;
+      if (elapsed > totalTime) elapsed = totalTime;
+      const offset = circumference * (1 - (elapsed / totalTime));
+      progressBar.style.strokeDashoffset = offset;
+      if (elapsed < totalTime) {
+        setTimeout(updateProgress, intervalTime);
+      } else {
+        setTimeout(() => {
+          container.style.display = 'none';
+          progressBar.style.strokeDashoffset = circumference;
+        }, 50);
+      }
+  }
+
+  window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (data.action === "startProgress") {
+          if (data.time && !isNaN(data.time)) {
+              totalTime = data.time;
+              elapsed = 0;
+              container.style.display = 'block';
+              updateProgress();
+          }
+      } else if (data.action === "stopProgress") {
+          container.style.display = 'none';
+          progressBar.style.strokeDashoffset = circumference;
+      }
+  });
+</script>
+</body>
+</html>

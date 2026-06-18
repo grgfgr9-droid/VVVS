@@ -1,0 +1,10 @@
+fx_version 'cerulean'
+game 'gta5'
+author 'Manny'
+description 'Assets pour fb_drugs'
+
+data_file 'DLC_ITYP_REQUEST' 'stream/p_burger_manny_ytyp.ytyp'
+data_file 'DLC_ITYP_REQUEST' 'stream/p_w_manny_ytyp.ytyp'
+data_file 'TEXTURE_DICTIONARY_FILE' 'stream/fb_drugs.ytd'
+data_file 'TEXTURE_DICTIONARY_FILE' 'stream/fb_pot.ytd'
+data_file 'TEXTURE_DICTIONARY_FILE' 'stream/fb_weed.ytd'

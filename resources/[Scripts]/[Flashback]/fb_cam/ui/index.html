@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,400,500,600,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="jsp">
+        <div class="container"> 
+            <div class="viewer-container">
+                <div class="image-viewer">
+                    <div class="image-container">
+                        <div id="imageSlider" class="image-slider">
+                        </div>
+                    </div>
+                    <div id="loading" class="loading">Chargement...</div>
+                    <div id="noImages" class="no-images" style="display: none;">
+                        <svg class="camera-icon" viewBox="0 0 24 24">
+                            <path d="M14.5 4h-5L7 6H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3l-2.5-2z"/>
+                            <circle cx="12" cy="13" r="3"/>
+                        </svg>
+                        <div>Aucune image trouvée sur cette carte SD</div>
+                    </div>
+                    
+                    <div class="image-counter" id="counter">0 / 0</div>
+                </div>
+                <button class="navigation nav-left" id="prevBtn" onclick="previousImage()">
+                    <svg width="6" height="13" viewBox="0 0 6 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path id="Stroke 4" d="M0.17548 1.63496C-0.0577834 1.37612 -0.058596 0.955535 0.173665 0.695569C0.384811 0.459236 0.715893 0.437002 0.949599 0.62939L1.01657 0.693545L5.82452 6.02885C6.03721 6.26487 6.05656 6.63518 5.88256 6.89563L5.82455 6.97023L1.01661 12.3064C0.783363 12.5653 0.405981 12.5644 0.1737 12.3045C-0.0374636 12.0682 -0.0560146 11.6991 0.117597 11.4394L0.175446 11.3651L4.55905 6.49929L0.17548 1.63496Z" fill="white"/>
+                    </svg>
+                </button>
+                <button class="navigation nav-right" id="nextBtn" onclick="nextImage()">
+                    <svg width="6" height="13" viewBox="0 0 6 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path id="Stroke 4" d="M0.17548 1.63496C-0.0577834 1.37612 -0.058596 0.955535 0.173665 0.695569C0.384811 0.459236 0.715893 0.437002 0.949599 0.62939L1.01657 0.693545L5.82452 6.02885C6.03721 6.26487 6.05656 6.63518 5.88256 6.89563L5.82455 6.97023L1.01661 12.3064C0.783363 12.5653 0.405981 12.5644 0.1737 12.3045C-0.0374636 12.0682 -0.0560146 11.6991 0.117597 11.4394L0.175446 11.3651L4.55905 6.49929L0.17548 1.63496Z" fill="white"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" onclick="copyImage()">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+                    <path d="M21 10v10a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1zM6 14H5V5h9v1a1 1 0 0 0 2 0V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2a1 1 0 0 0 0-2z"/>
+                    </svg>
+                    Copier
+                </button>
+                <button class="control-btn delete" onclick="deleteImage()">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+                    <path d="M22 5a1 1 0 0 1-1 1H3a1 1 0 0 1 0-2h5V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1h5a1 1 0 0 1 1 1zM4.934 21.071 4 8h16l-.934 13.071a1 1 0 0 1-1 .929H5.931a1 1 0 0 1-.997-.929zM15 18a1 1 0 0 0 2 0v-6a1 1 0 0 0-2 0zm-4 0a1 1 0 0 0 2 0v-6a1 1 0 0 0-2 0zm-4 0a1 1 0 0 0 2 0v-6a1 1 0 0 0-2 0z"/>
+                    </svg>
+                    Supprimer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="hidePrompt()"></div>
+
+    <div class="prompt" id="prompt">
+        Voulez-vous vraiment supprimer <br> l'image ?
+        <button class="prompt-oui" onclick="confirmDelete()">
+            Oui
+        </button> 
+        <button class="prompt-non" onclick="hidePrompt()">     
+            Non
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

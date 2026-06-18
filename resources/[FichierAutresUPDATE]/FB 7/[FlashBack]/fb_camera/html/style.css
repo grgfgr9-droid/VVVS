@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --bg: rgba(17, 24, 39, 0.75);
+    --panel: rgba(255, 255, 255, 0.04);
+    --panel-hover: rgba(255, 255, 255, 0.06);
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: 59, 130, 246; /* bleu sobre */
+    --accent-bg: rgba(var(--accent), 0.15);
+    --accent-bg-hover: rgba(var(--accent), 0.25);
+    --accent-border: rgba(var(--accent), 0.4);
+    --danger: 239, 68, 68; /* rouge sobre */
+    --danger-bg: rgba(var(--danger), 0.50);
+    --danger-bg-hover: rgba(var(--danger), 0.70);
+    --danger-border: rgba(var(--danger), 0.35);
+}
+
+
+*{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1vw;
+    font-weight: 500;
+    color: white;
+}
+
+*,
+*::before,
+*::after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html{
+    background-color: transparent;
+}
+
+body{
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.bg{
+    background-image: url("public/957583.jpg");
+    position: absolute;
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-size: cover;
+}
+
+/* Fond limité à l'écran de la tablette */
+.tablet .bg {
+    top: 1vw;
+    left: 1vw;
+    right: 1vw;
+    bottom: 1vw;
+    border-radius: 2vw;
+    z-index: 0;
+}
+
+/* Assombrissement retiré: pas d'overlay sur l'écran de la tablette */
+.tablet::before {
+    content: none; /* désactive le pseudo-élément */
+}
+
+/* Cadre tablette autour de l'interface */
+.tablet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 72vw;
+    height: 42vw;
+    border-radius: 2.4vw;
+    background: linear-gradient(145deg, #0e121a, #1a2333);
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 0.6vw rgba(255, 255, 255, 0.035);
+    border: 0.15vw solid rgba(255, 255, 255, 0.08);
+}
+
+/* supprimé: overlay gris de l'écran */
+
+.tablet-camera-dot {
+    position: absolute;
+    top: 1.2vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.6vw;
+    height: 0.6vw;
+    border-radius: 50%;
+    background: #1d252f;
+    box-shadow: 0 0 0.25vw rgba(0, 0, 0, 0.6), inset 0 0 0.2vw rgba(255, 255, 255, 0.08);
+    z-index: 2;
+}
+
+.tablet-speaker {
+    position: absolute;
+    top: 2vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5vw;
+    height: 0.35vw;
+    border-radius: 0.2vw;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0.2vw rgba(255, 255, 255, 0.08);
+    z-index: 2;
+}
+
+.container{
+    border-radius: 1vw;
+    background: var(--bg);
+    width: 65vw;
+    height: 35vw;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 4vw;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    border: 0.1vw solid rgba(255, 255, 255, 0.06);
+    z-index: 2;
+}
+
+.container-background-bottom-left-blur {
+    display: none;
+}
+
+.container-background-top-right-blur {
+    display: none;
+}
+
+/* .container-background-top-left-blur {
+    position: absolute;
+    left: 0vw;
+    top: 0%;
+    width: 10vw;
+    height: 10vw;
+    border: 1px solid white;
+    border-radius: 56.4vw;
+    background: #ffffff;
+    filter: blur(12vw);
+} */
+
+.container-close{
+    position: absolute;
+    right: 4vw;
+    padding: 0.1vw;
+    padding-right: 0.2vw;
+    padding-left: 0.2vw;
+    border-radius: 0.3vw;
+    border: 0.1vw solid var(--danger-border);
+    background-color: var(--danger-bg);
+    box-shadow: inset 0px 4px 20px rgb(80, 0, 0);
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+    z-index: 1;
+}
+.container-close:hover{
+    transition: 0.3s ease-in-out;
+    background-color: var(--danger-bg-hover);
+}
+.container-close i{
+    font-size: 1.5vw;
+    margin-top: 0.2vw;
+}
+.container-close .bx {
+    z-index: -1;
+}
+.container-header{
+    filter: drop-shadow(0vw 0vw 1vw rgba(255, 255, 255, 0.3));
+}
+.container-header-top{
+    font-size: 1.2vw;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.container-header-bottom{
+    font-size: 0.7vw;
+    margin-top: -0.4vw;
+    font-weight: bold;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+::-webkit-scrollbar {
+    width: 0.4vw; 
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 195, 255, 0.315);
+    border-radius: 0.15vw; 
+    border: 0.1vw solid transparent; 
+    background-clip: padding-box; 
+}
+
+::-webkit-scrollbar-corner {
+    background-color: transparent; /* Transparente Ecke */
+}
+
+.container-camera-lists{
+    width: 100%;
+    margin-top: 3vw;
+    overflow: scroll;
+    max-height: 23.5vw;
+}
+.camera-box{
+    display: flex;
+    margin-right: 1vw;
+    align-items: center;
+    border: 0.1vw solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.3vw;
+    padding: 0.8vw;
+    position: relative;
+    margin-bottom: 1vw;
+    background-color: var(--panel);
+    box-shadow: none;
+    transition: 0.2s ease-in-out;
+}
+
+.camera-box:hover{
+    background-color: var(--panel-hover);
+    border-color: var(--accent-border);
+}
+.camera-description,
+.camera-position{
+    margin-right: 1vw;
+    max-width: 20vw;
+    width: 16.5vw;
+}
+
+.camera-description-top{
+    font-size: 1.2vw;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.camera-description-bottom{
+    font-size: 0.7vw;
+    font-weight: bold;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+.camera-position p{
+    font-size: 0.7vw;
+    font-weight: bold;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: center;
+}
+.camera-actions{
+    position: absolute;
+    right: 1vw;
+}
+.camera-actions button{
+    padding-top: 0.5vw;
+    padding-bottom: 0.5vw;
+    margin-left: 0.3vw;
+    padding-left: 0.7vw;
+    padding-right: 0.7vw;
+    border-radius: 0.3vw;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    font-size: 0.75vw;
+    border: 0.1vw solid var(--accent-border);
+    background-color: var(--accent-bg);
+    box-shadow: inset 0px 4px 20px rgb(0, 48, 80);
+    transition: 0.2s ease-in-out;
+    outline: none;
+}
+.camera-actions button:hover{
+    transition: 0.2s ease-in-out;
+    background-color: var(--accent-bg-hover);
+    transform: translateY(-0.02vw);
+}
+
+.loader {
+    width: 5vw;
+    aspect-ratio: 1;
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+  }
+  .loader::before,
+  .loader::after {    
+    content:"";
+    grid-area: 1/1;
+    --c:no-repeat radial-gradient(farthest-side,#25b09b 92%,#0000);
+    background: 
+      var(--c) 50%  0, 
+      var(--c) 50%  100%, 
+      var(--c) 100% 50%, 
+      var(--c) 0    50%;
+    background-size: 12px 12px;
+    animation: l12 1s infinite;
+  }
+  .loader::before {
+    margin: 4px;
+    filter: hue-rotate(45deg);
+    background-size: 8px 8px;
+    animation-timing-function: linear
+  }
+  
+  @keyframes l12 { 
+    100%{transform: rotate(.5turn)}
+  }
+  

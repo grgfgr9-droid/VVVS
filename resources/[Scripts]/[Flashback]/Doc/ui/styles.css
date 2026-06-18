@@ -1,0 +1,543 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: transparent !important;
+    overflow: hidden;
+    user-select: none;
+    color: #ffffff;
+}
+
+html {
+    background: transparent !important;
+}
+
+/* Container principal */
+.doctor-container {
+    width: 500px;
+    background: transparent !important;
+    backdrop-filter: none;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+}
+
+/* Header */
+.doctor-header {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+.doctor-title h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.doctor-title p {
+    display: none;
+}
+
+.doctor-icon {
+    display: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #ff4757;
+}
+
+/* Content */
+.doctor-content {
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Masquer les sections non nécessaires */
+.doctor-info,
+.patients-section .section-title,
+.money-status {
+    display: none;
+}
+
+/* Liste des patients */
+.patients-section {
+    background: transparent;
+}
+
+.patients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.patient-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.patient-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.patient-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.status-indicator {
+    display: none;
+}
+
+.patient-info {
+    flex: 1;
+}
+
+.patient-name {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.patient-id,
+.patient-distance {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.revive-btn {
+    background: #e74c3c;
+    border: none;
+    color: #ffffff;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.revive-btn:not(:disabled):not(.reviving) {
+    animation: subtlePulse 3s ease-in-out infinite;
+}
+
+.revive-btn:not(:disabled):not(.reviving):hover {
+    animation: none; /* Arrêter la pulsation au survol */
+}
+
+.revive-btn:hover:not(:disabled) {
+    background: #c0392b;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(231, 76, 60, 0.4);
+    animation: buttonHover 0.3s ease-out;
+}
+
+.revive-btn:hover:not(:disabled)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: hoverShine 0.6s ease-out;
+}
+
+.revive-btn:active:not(:disabled) {
+    transform: translateY(-1px) scale(1.02);
+    transition: all 0.1s ease;
+}
+
+.revive-btn:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.revive-btn.reviving {
+    background: #f39c12;
+    cursor: not-allowed;
+    animation: revivePulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(243, 156, 18, 0.6);
+}
+
+.revive-btn.reviving::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: reviveShimmer 2s infinite;
+}
+
+.revive-btn i {
+    margin-right: 8px;
+    transition: all 0.3s ease;
+}
+
+.revive-btn:hover:not(:disabled) i {
+    transform: scale(1.2) rotate(5deg);
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Animation pour le patient en cours de réanimation */
+.patient-item.reviving-patient {
+    background: rgba(243, 156, 18, 0.15);
+    border-color: rgba(243, 156, 18, 0.4);
+    animation: patientReviving 2s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
+}
+
+.patient-item.reviving-patient .patient-avatar {
+    border-color: rgba(243, 156, 18, 0.6);
+    animation: avatarPulse 1s ease-in-out infinite;
+}
+
+/* Animations keyframes */
+@keyframes buttonPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 5px rgba(231, 76, 60, 0.4);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 12px rgba(231, 76, 60, 0.7);
+    }
+}
+
+@keyframes subtlePulse {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(231, 76, 60, 0.6);
+    }
+}
+
+@keyframes buttonHover {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.08);
+    }
+    100% {
+        transform: translateY(-2px) scale(1.05);
+    }
+}
+
+@keyframes hoverShine {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%) skewX(-20deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%) skewX(-20deg);
+    }
+}
+
+@keyframes revivePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(243, 156, 18, 0.6);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 25px rgba(243, 156, 18, 0.8);
+    }
+}
+
+@keyframes reviveShimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes patientReviving {
+    0%, 100% {
+        background: rgba(243, 156, 18, 0.15);
+        border-color: rgba(243, 156, 18, 0.4);
+    }
+    50% {
+        background: rgba(243, 156, 18, 0.25);
+        border-color: rgba(243, 156, 18, 0.6);
+    }
+}
+
+@keyframes avatarPulse {
+    0%, 100% {
+        border-color: rgba(243, 156, 18, 0.6);
+        box-shadow: 0 0 5px rgba(243, 156, 18, 0.3);
+    }
+    50% {
+        border-color: rgba(243, 156, 18, 0.9);
+        box-shadow: 0 0 10px rgba(243, 156, 18, 0.6);
+    }
+}
+
+/* No patients */
+.no-patients {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.no-patients i {
+    font-size: 48px;
+    color: #27ae60;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.no-patients p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Footer */
+.doctor-footer {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0 30px 30px;
+}
+
+.refresh-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.refresh-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.refresh-btn:disabled {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.refresh-btn i {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.refresh-btn .refresh-text {
+    transition: opacity 0.3s ease;
+}
+
+.refresh-btn.loading i {
+    animation: refreshSpin 1s linear infinite;
+}
+
+.refresh-btn.loading {
+    background: rgba(74, 144, 226, 0.2);
+    border-color: rgba(74, 144, 226, 0.4);
+    box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
+}
+
+/* Animation de rotation pour l'icône */
+@keyframes refreshSpin {
+    from { 
+        transform: rotate(0deg); 
+    }
+    to { 
+        transform: rotate(360deg); 
+    }
+}
+
+/* Effet de pulse pour le bouton pendant le chargement */
+.refresh-btn.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: loadingPulse 1.5s infinite;
+}
+
+@keyframes loadingPulse {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.doctor-container {
+    animation: slideIn 0.3s ease-out;
+}
+
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Animation pour l'apparition des patients */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.patient-item {
+    animation: fadeInUp 0.4s ease-out;
+    transition: all 0.3s ease;
+}
+
+/* Animation au hover sur les patients */
+.patient-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.patient-item:hover .patient-avatar {
+    transform: scale(1.05);
+    border-color: rgba(231, 76, 60, 0.6);
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+}
+
+.patient-item:hover .revive-btn:not(:disabled):not(.reviving) {
+    animation: buttonPulse 1s ease-in-out infinite;
+}
+
+/* Délai progressif pour l'animation des patients */
+.patient-item:nth-child(1) { animation-delay: 0.1s; }
+.patient-item:nth-child(2) { animation-delay: 0.2s; }
+.patient-item:nth-child(3) { animation-delay: 0.3s; }
+.patient-item:nth-child(4) { animation-delay: 0.4s; }
+.patient-item:nth-child(5) { animation-delay: 0.5s; }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .doctor-container {
+        width: 90vw;
+        max-width: 450px;
+    }
+    
+    .patient-item {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .patient-avatar {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .patient-name {
+        font-size: 16px;
+    }
+    
+    .revive-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}

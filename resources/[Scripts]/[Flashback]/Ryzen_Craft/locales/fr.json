@@ -1,0 +1,9 @@
+{
+    "craft_table": "Table de craft",
+    "access_table": "[E] Accéder à l'établi",
+    "missing_ingredients": "Matériaux manquants: %s",
+    "craft_success": "Craft de %s réussi!",
+    "craft_failed": "Assemblage raté!",
+    "craft_cancelled": "Craft annulé",
+    "inventory_full": "Inventaire plein!"
+}

@@ -1,0 +1,239 @@
+    :root { --brand:#c62828; --bg:#ffffff; --fg:#111111; --muted:#666666; --panel:#ffffff; --border:#e5e7eb; --success:#16a34a; --warn:#f59e0b; --zoom-level: 1; --ui-x: 0px; --ui-y: 0px; --panel-w: 362px; --panel-h: 688px; --panel-pad-top: 60px; --panel-pad-x: 16px; --panel-pad-bottom: 100px; }
+
+    /* Animation definition must be updated to use the zoom level */
+    @keyframes panelIn { from { transform: translate(var(--ui-x), calc(var(--ui-y) + 6px)) scale(calc(var(--zoom-level) * 0.98)); opacity:0; } to { transform: translate(var(--ui-x), var(--ui-y)) scale(var(--zoom-level)); opacity:1; } }
+
+    @font-face {
+        font-family: 'Chalet Comprime';
+        src: url('fonts/ChaletComprime.ttf');
+    }
+
+    html, body { margin:0; padding:0; font-family: 'Chalet Comprime', Inter, system-ui, Arial, sans-serif; background: transparent; }
+
+    .hidden { display:none; }
+    #app.hidden { display:none; }
+.overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.35); backdrop-filter: blur(6px); }
+.overlay#app { background: rgba(255,255,255,0); backdrop-filter: none; }
+.overlay#ordersApp { background: rgba(255,255,255,0); backdrop-filter: none; }
+.overlay#ticketApp { background: rgba(0,0,0,0); backdrop-filter: none; }
+    .overlay::before { content: none; }
+
+    .panel { width: var(--panel-w); height: var(--panel-h); background: url('img/kiosk.png') no-repeat center center; background-size: contain; color: var(--fg); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.25); border: none; overflow:hidden; z-index:1; transform: translate(var(--ui-x), var(--ui-y)) scale(var(--zoom-level)); transform-origin: center center; transition: transform .18s ease, box-shadow .18s ease; box-sizing: border-box; padding: var(--panel-pad-top) var(--panel-pad-x) var(--panel-pad-bottom) var(--panel-pad-x); display: flex; flex-direction: column; }
+    .panel.no-bg { background-image: none !important; background-color: transparent !important; box-shadow: none !important; padding: 0 !important; }
+    .panel.panel-orders { width: 900px; height: 600px; background: #eef2f6; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.25); border: 8px solid #363634; padding: 0; display:flex; flex-direction:column; overflow: hidden; }
+    .panel-orders .vcontent { display: flex; flex-direction: column; height: 100%; padding: 16px; gap: 12px; overflow: hidden; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #c62828; color: #fff; border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .topbar .brand { color: #fff; margin:0; padding:0; font-size: 18px; display: block; }
+    .topbar .top-close { background: #fff; color: #111; border:none; padding: 6px 12px; font-size: 11px; }
+
+    /* Kiosk Layout */
+    .kiosk-layout { display: flex; width: 100%; height: 100%; overflow: hidden; border-radius: 14px; border: 4px solid #363634; background: #eef2f6; box-sizing: border-box; }
+    .kiosk-sidebar { width: 82px; background: #c62828; color: #111; display: flex; flex-direction: column; padding: 8px 4px; }
+    .kiosk-main { flex: 1; background: #eef2f6; display: flex; flex-direction: column; padding: 6px; gap: 6px; position: relative; }
+
+    /* Top Actions */
+    .top-actions { display: flex; justify-content: flex-end; margin-bottom: 0px; }
+    .top-close { padding: 3px 7px; border: 1px solid #ddd; border-radius: 6px; background: #ffffff; color: #111; font-weight: 800; cursor: pointer; font-size: 9px; }
+
+    .brand { padding: 0 4px 10px 4px; font-size: 14px; font-weight: 900; letter-spacing: 0.5px; color: #111; text-transform: none; font-family: 'Chalet Comprime', sans-serif; }
+    .kiosk-sidebar .brand { display: none; }
+    
+    .menu-vertical { background: transparent; color: #fff; border: none; padding: 0; margin: 0; font-family: 'Chalet Comprime', "Segoe UI", Inter, Arial, sans-serif; }
+    .menu-title { font-weight: 900; font-size: 10px; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px; padding-left: 4px; color: #fff; opacity: 0.9; }
+    .categories { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .categories li { padding: 7px 6px; border-radius: 6px 0 0 6px; cursor: pointer; color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; font-size: 9px; transition: background 0.1s; margin-right: -4px; }
+    .categories li.active { background: rgba(255,255,255,0.2); color: #fff; }
+    .categories li:hover:not(.active) { background: rgba(255,255,255,0.1); }
+
+    .items { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding-right: 2px; }
+    .item-row { display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "img label" "img price" "add add"; gap: 4px 6px; align-items: center; padding: 6px; background: #ffffff; border-radius: 10px; border: none; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .thumb { grid-area: img; width:32px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border); display: block; } 
+    .label { grid-area: label; min-width: 0; font-size: 10px; font-weight: 800; color: #333; display: flex; flex-direction: column; line-height: 1.05; }
+    .price { grid-area: price; min-width: 0; font-size: 9px; color: #666; font-weight: 700; margin-top: 0px; }
+    .add { grid-area: add; width: 100%; justify-self: stretch; align-self: center; padding: 6px 8px; border: none; border-radius: 8px; background: #c62828; color: #fff; font-weight: 800; cursor: pointer; font-size: 9px; box-shadow: 0 1px 3px rgba(198, 40, 40, 0.3); white-space: nowrap; }
+
+    .vsummary { background: transparent; border: none; padding: 0; display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+    .basket { display: none; }
+    .basket-total { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #ffffff; border-radius: 8px; font-weight: 800; color: #111; font-size: 11px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .buy { width: 100%; padding: 8px; border: none; border-radius: 8px; background: #c62828; color: #fff; font-weight: 800; cursor: pointer; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 6px rgba(198, 40, 40, 0.3); }
+
+    /* Hide unused */
+    .vcontent { display: none; } /* We replaced vcontent with kiosk-layout structure but kept some classes inside */
+    /* Wait, I removed vcontent class usage in HTML but kept classes like menu-vertical */
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
+    .poster-card { width: 420px; height: 640px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(0,0,0,0.12); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.65)), url('img/poster.jpg'); background-size: cover; background-position: center; }
+    .poster-title { position:absolute; top: 40px; left: 40px; right: 40px; color:#ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.35); font-weight: 900; font-size: 42px; letter-spacing: 1px; text-transform: uppercase; }
+    .poster-brand { display:flex; align-items:center; gap:10px; color:#ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.35); font-weight:800; font-size:20px; margin-bottom: 14px; }
+    .poster-logo { width:36px; height:36px; }
+    .poster-cta { padding: 12px 20px; border:none; border-radius:10px; background: var(--brand); color:#fff; font-weight:800; cursor:pointer; }
+
+    .orders { display:flex; flex-direction:column; gap:12px; padding: 12px; }
+    .orders-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; background: var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:12px; }
+    .filters { display:flex; align-items:center; gap:8px; }
+    .ordf { padding:8px 12px; border:none; border-radius:10px; background:#efefef; color:#111; font-weight:800; cursor:pointer; }
+    .ordf.active { background: var(--brand); color:#fff; }
+    .actions { display:flex; align-items:center; gap:8px; }
+    .search { padding:8px 12px; border:1px solid var(--border); border-radius:10px; font-size:14px; }
+    .refresh { padding:8px 12px; border:none; border-radius:10px; background:#efefef; color:#111; font-weight:800; cursor:pointer; }
+    .order-row { display:grid; grid-template-columns: 72px 1fr auto; gap:14px; align-items:center; padding:12px; margin: 0 8px; background: transparent; border-radius:10px; border:none; box-shadow:none; }
+    .order-id { font-weight:800; font-size:16px; text-align:center; background:#f1f5f9; border-radius:8px; padding:8px; }
+    .order-info { display:flex; flex-direction:row; gap:10px; align-items:center; justify-content:flex-end; text-align:right; }
+    .order-items { display:flex; flex-wrap:nowrap; gap:8px; justify-content:flex-end; overflow-x:auto; }
+    .order-item-chip { display:flex; align-items:center; gap:6px; padding:6px 10px; border:none; border-radius:10px; background: transparent; color:#111; font-size:14px; }
+    .order-item-chip .chip-thumb { width:24px; height:24px; border-radius:6px; border:none; object-fit:cover; background: transparent; }
+    .order-time { color:#999; font-size:12px; }
+    .order-status { display:none; }
+    .order-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+    .order-btn { padding:8px 12px; border:none; border-radius:10px; font-weight:800; cursor:pointer; }
+    .order-btn.take { background: var(--brand); color:#fff; }
+    .order-btn.delete { background: #efefef; color:#111; }
+
+    /* UI enhancements */
+    .overlay .panel { animation: panelIn 160ms ease-out both; }
+    /* Keyframes moved to top to support variable zoom */
+
+    button { transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, color .12s ease; }
+    button:active { transform: translateY(1px) scale(0.98); }
+
+    .order-row { transition: box-shadow .12s ease, border-color .12s ease; }
+    .order-row:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-color: #d1d5db; }
+
+    .ordf.active { background: var(--brand); color:#fff; border:none; }
+
+    .search { padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+
+    .status-chip { display:inline-block; padding:6px 10px; border-radius:999px; font-weight:800; font-size:12px; border:1px solid var(--border); background:#f8fafc; }
+    .status-chip.en_attente { background:#fff7e6; border-color:#ffddae; color:#92400e; }
+    .status-chip.en_cours { background:#e7f0ff; border-color:#cfe0ff; color:#1e3a8a; }
+    .status-chip.prete { background:#f0fdf4; border-color:#bbf7d0; color:#15803d; }
+
+    .order-btn.ready { background: #16a34a; color: #fff; }
+
+    .order-row.compact { grid-template-columns: 48px 1fr 90px 130px; gap:8px; padding:8px; }
+    .order-row.compact .order-id { font-size:14px; padding:6px; }
+    .order-row.compact .order-items { font-size:13px; }
+    .order-row.compact .order-time { display:none; }
+
+    /* Ticket UI */
+    .ticket-paper {
+        width: 320px;
+        background: #fff;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        font-family: 'Courier New', Courier, monospace;
+        color: #000;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transform: rotate(-1deg);
+        animation: panelIn 0.3s ease-out;
+        max-height: 80vh;
+        overflow-y: auto;
+        font-weight: 600; /* Added global weight */
+    }
+
+    .ticket-header {
+        text-align: center;
+        border-bottom: 3px dashed #000; /* Thicker border */
+        padding-bottom: 16px;
+    }
+    
+    .ticket-header h1 {
+        font-size: 36px; /* Larger */
+        margin: 0 0 8px 0;
+        font-weight: 900;
+        letter-spacing: -1px;
+    }
+
+    .ticket-brand {
+        font-weight: 900; /* Bolder */
+        font-size: 16px; /* Larger */
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .ticket-address {
+        font-size: 13px; /* Larger */
+        line-height: 1.4;
+        margin-bottom: 12px;
+        font-weight: 700;
+    }
+
+    .ticket-meta {
+        font-size: 14px; /* Larger */
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-weight: 700;
+    }
+
+    .ticket-body {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .ticket-table-header {
+        display: grid;
+        grid-template-columns: 40px 1fr 70px; /* Adjusted col width */
+        font-weight: 900; /* Bolder */
+        font-size: 14px; /* Larger */
+        border-bottom: 2px solid #000; /* Thicker */
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+    }
+
+    .ticket-items {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ticket-item-row {
+        display: grid;
+        grid-template-columns: 40px 1fr 70px; /* Adjusted col width */
+        font-size: 14px; /* Larger */
+        font-weight: 700;
+    }
+
+    .ticket-footer {
+        border-top: 3px dashed #000; /* Thicker */
+        padding-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ticket-total-row {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 900;
+        font-size: 20px; /* Larger */
+    }
+
+    .ticket-payment-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px; /* Larger */
+        font-weight: 700;
+    }
+
+    .ticket-taxes {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 8px;
+        font-weight: 600;
+    }
+
+    .ticket-thanks {
+        text-align: center;
+        font-size: 14px; /* Larger */
+        margin-top: 16px;
+        font-weight: 900; /* Bolder */
+        text-transform: uppercase;
+        line-height: 1.4;
+    }

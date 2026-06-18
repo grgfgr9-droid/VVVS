@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docteur Clandestin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="doctorUI" class="doctor-container">
+        <div class="doctor-header">
+            <div class="doctor-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="doctor-title">
+                <h2>Medecin Clandestin</h2>
+                <p>Services médicaux discrets</p>
+            </div>
+            <button class="close-btn" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="doctor-content">
+            <div class="doctor-info">
+                <div class="info-card">
+                    <i class="fas fa-heart-pulse"></i>
+                    <div class="info-text">
+                        <h3>Service de Réanimation</h3>
+                        <p>Je peux réanimer les personnes inconscientes contre rémunération</p>
+                    </div>
+                </div>
+                
+                <div class="price-info">
+                    <div class="price-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div class="price-details">
+                            <span class="price-label">Tarif :</span>
+                            <span class="price-amount" id="priceAmount">5000$</span>
+                            <span class="currency-type">(Argent sale uniquement)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patients-section">
+                <h3 class="section-title">
+                    <i class="fas fa-users"></i>
+                    Personnes inconscientes à proximité
+                </h3>
+                
+                <div id="patientsList" class="patients-list">
+                    <!-- Les patients seront ajoutés dynamiquement -->
+                </div>
+                
+                <div id="noPatients" class="no-patients" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Aucune personne inconsciente à proximité</p>
+                </div>
+            </div>
+
+            <div class="money-status">
+                <div class="money-card">
+                    <i class="fas fa-wallet"></i>
+                    <div class="money-info">
+                        <span class="money-label">Votre argent sale :</span>
+                        <span class="money-amount" id="playerMoney">0$</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctor-footer">
+            <button class="refresh-btn" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i>
+                <span class="refresh-text">Actualiser</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

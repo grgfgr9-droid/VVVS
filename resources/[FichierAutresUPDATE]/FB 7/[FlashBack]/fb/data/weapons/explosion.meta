@@ -1,0 +1,36 @@
+<CExplosionInfoManager>
+  <aExplosionTagData>
+    <Item>
+      <name>EXP_TAG_BUMBLEBEE</name>
+      <damageAtCentre value="0.150000" />
+      <damageAtEdge value="0.075000" />
+      <networkPlayerModifier value="1.000000" />
+      <networkPedModifier value="1.000000" />
+      <endRadius value="3.000000" />
+      <initSpeed value="0.350000" />
+      <decayFactor value="0.250000" />
+      <forceFactor value="0.000000" />
+      <fRagdollForceModifier value="0.000000" />
+      <fSelfForceModifier value="0.000000" />
+      <directedWidth value="0.000000" />
+      <directedLifeTime value="25.000000" />
+      <camShakeName />
+      <camShake value="0.000000" />
+      <camShakeRollOffScaling value="1.000000" />
+      <shockingEventVisualRangeOverride value="10.000000" />
+      <shockingEventAudioRangeOverride value="5.000000" />
+      <minorExplosion value="false" />
+      <vfxTagHashName>EXP_VFXTAG_BUM</vfxTagHashName>
+      <fragDamage value="0.000000" />
+      <bAppliesContinuousDamage value="true" />
+      <bPostProcessCollisionsWithNoForce value="true" />
+      <bDamageVehicles value="false" />
+      <bDamageObjects value="false" />
+      <bOnlyAffectsLivePeds value="true" />
+      <bIgnoreExplodingEntity value="false" />
+      <bNoOcclusion value="false" />
+      <explodeAttachEntityWhenFinished value="false" />
+      <bCanSetPedOnFire value="false" />
+    </Item>
+  </aExplosionTagData>
+</CExplosionInfoManager>

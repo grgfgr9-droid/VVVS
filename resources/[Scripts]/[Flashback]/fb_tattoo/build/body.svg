@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tattoo Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sélectionnez une partie du corps :</h1>
+        <div class="tattoo-count">Tatouages 0/3</div>
+        <div class="body-image-container">
+            <svg class="body-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                <!-- Example SVG Body Image -->
+                <circle cx="50" cy="50" r="40" fill="lightgray" />
+            </svg>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

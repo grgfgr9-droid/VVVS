@@ -1,0 +1,44 @@
+{
+    "shark_water" : "eau",
+    "Filling_Water" : "Remplissage d'eau",
+    "Water_icon" : "fa-solid fa-bottle-water",
+    "Get_Water" : "Obtenir de l'eau",
+
+    "shark_sodasp" : "Soda",
+    "Buying_Soda" : "Acheter du soda",
+    "Soda_icon" : "fa-solid fa-bottle-water",
+    "Soda_label" : "Acheter Sprunk",
+    "Buy_Sprunk_Light" : "Acheter Sprunk Light",
+    "Buy_Orang_O_Tang" : "Acheter Orang O Tang",
+    "Buy_eCola" : "Acheter eCola",
+    "Buy_Diet_eCola" : "Acheter Diet eCola",
+    "Chips_icon" : "fa-solid fa-cookie-bite",
+    "Chips3_label" : "Acheter des Chips",
+    "Chips2_label" : "Acheter des SunChips",
+    "Chips1_label" : "Acheter des cheez",
+    
+    "Chips_ProgressBar" : "Acheter des Chips",
+    "notify_title" : "Impossible de Acheter",
+    "description_notify" : "Vous n'avez pas assez d'argent pour acheter ça !",
+
+
+
+    "shark_coffeebl" : "Café",
+    "cafe1_icon" : "fa-solid fa-mug-hot",
+    "Make_Black_Coffee" : "Faire du Café Noir",
+    "Ordering_Coffee" : "Acheter du Café",
+    "cafe2_icon" : "fa-solid fa-cow",
+    "Make_Coffee_with_Milk" : "Faire du café avec du lait",
+    "Make_Coffee_with_Sugar" : "Faire du café avec du sucre",
+    "cafe3_icon" : "fa-solid fa-cubes-stacked",
+    "cafe4_icon" : "fa-brands fa-canadian-maple-leaf",
+    "Make_Double_Double" : "Faire Double Double Cafe",
+    "name_cigarette" : "Cigarette",
+    "ProgressBar_cigarette" : "Acheter Une Cigarette",
+    "icon_cigarette" : "fa-solid fa-smoking",
+    "target_cigarette" : "Acheter Une Cigarette",
+    "" : "",
+    "" : "",
+    "" : "",
+    "" : ""
+}

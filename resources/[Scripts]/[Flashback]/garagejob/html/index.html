@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Garage Job</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="garage" style="display:none;">
+        <button id="close">Fermer</button>
+        <div id="garageHeader">
+            <input type="text" id="searchInput" placeholder="Rechercher">
+            <button id="myPropertyBtn">Ma Propriété</button>
+        </div>
+        <div id="vehicules">
+            <!-- Les cartes véhicules seront générées dynamiquement par JS -->
+        </div>
+    </div>
+
+    <!-- Overlay + Modal Détails -->
+    <div id="detailsOverlay" style="display:none;">
+        <div id="detailsModal">
+            <button id="detailsClose" aria-label="Fermer">×</button>
+            <div class="details-header">
+                <h2 id="detailsTitle">Nom du véhicule</h2>
+                <div id="detailsModel" class="subtitle">modèle</div>
+            </div>
+            <div class="details-image-wrap">
+                <img id="detailsImage" src="" alt="aperçu véhicule">
+            </div>
+            <div class="details-actions">
+                <button id="detailsSpawn" class="spawn">Sortir ce véhicule</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

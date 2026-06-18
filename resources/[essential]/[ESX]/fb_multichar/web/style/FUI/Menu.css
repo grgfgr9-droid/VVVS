@@ -1,0 +1,249 @@
+#menu {
+    width: 400px;
+    height: 700px;
+
+    margin: 30px;
+    padding: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#header {
+    width: 100%;
+    height: 135px;
+
+    border-radius: 3px;
+}
+
+#title {
+    background: linear-gradient(#b10000dc 0%, #52000056 0%, rgba(177, 0, 0, 0.5) 110%);
+    width: 100%;
+    height: 75%;
+    font-size: 2.0vh;
+    border-radius: 3px 3px 0px 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#title h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    font-size: 2.0em;
+    color: white;
+
+    margin: 0;
+    padding: 0;
+}
+
+#info {
+    
+    width: 100%;
+    height: 25%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#info h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75em;
+    color: white;
+
+    margin: 0;
+    padding: 0;
+}
+
+#info .subtitle {
+    line-height: normal;
+    text-align: center;
+    text-shadow: 0px 4px 4px 0px rgba(0, 0, 0, .8);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.3vh;
+    color: #fff;
+}
+
+#info .pages {
+    line-height: normal;
+    text-align: center;
+    text-shadow: 0px 4px 4px 0px rgba(0, 0, 0, .8);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.3vh;
+    color: #fff;
+    letter-spacing: 0px;
+}
+
+#container {
+    background-color: rgba(0, 0, 0, 0.5);
+
+    width: 100%;
+    max-height: 450px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    border-radius: 3px;
+
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+#info {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    text-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0);
+    width: 100%;
+    height: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#info h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75em;
+    color: white;
+
+    margin: 0;
+    padding: 0;
+}
+
+#info .subtitle {
+    margin-left: 1.3vh;
+}
+
+#info .pages {
+    margin-right: 1.3vh;
+    letter-spacing: 0.01vh
+}
+
+#container {
+    background-color: rgba(0, 0, 0, 0.5);
+
+    width: 100%;
+    max-height: 450px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 0 0 3px 3px;
+
+    padding-top: 12px;
+    box-sizing: border-box;
+}
+
+.ui-info {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    left: 448px;
+    top: 40px;
+    display: none;
+    flex-direction: column;
+    border-radius: 3px;
+    padding: 12px 20px;
+    max-width: 300px;
+}
+
+.image-container {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+}
+
+.bottom .text {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 5px 0;
+}
+
+.bottom .text h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75em;
+    font-weight: normal;
+    margin: 0;
+}
+
+.ui-info h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75em;
+    color: white;
+
+    margin: 0;
+    padding: 0;
+}
+
+.info-container {
+
+    background-color: rgba(0, 0, 0, 0.25);
+
+}
+
+.info-container .top {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px 12px;
+    border-radius: 3px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.info-container .top h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    color: white;
+    margin: 0;
+    padding: 0;
+    word-wrap: break-word;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    text-align: center;
+}
+
+.bottom .text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bottom .text h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75em;
+    font-weight: normal;
+    padding: 10px;
+}
+
+#footer {
+    line-height: 1.4; /* Changé de 'normal' à une valeur numérique */
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 4px;
+    font-size: 1.4vh;
+    padding: 4px;
+    font-style: normal;
+    box-sizing: border-box;
+}
+
+#footer h1 {
+    margin: 0;
+    padding: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: rgb(255, 255, 255);
+    line-height: 1.5; /* Ajouté pour un meilleur espacement des lignes */
+    white-space: normal; /* Assure que les <br> sont respectés */
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="globals.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="UI-gofast">
+    <div class="overlap-wrapper">
+      <div class="overlap">
+        <img class="image" src="background.png" />
+        <div class="group">
+          <div class="overlap-group">
+            <div class="div">
+              <div class="text-wrapper">GO-FAST</div>
+              <div class="rectangle"></div>
+              <img class="cross" src="cross.svg" id="closeBtn" />
+            </div>
+            <img class="line" src="line.svg" />
+            <p class="p">Facile : Un petit job rapide. Peu de stress, mais peu de cash.</p>
+            <p class="text-wrapper-2">Moyen : Un GoFast sérieux, reste prudent… ça peut chauffer.</p>
+            <p class="text-wrapper-3">
+              Difficile : Le jackpot ou la taule. Pas de place pour l’erreur.
+            </p>
+            <p class="text-wrapper-4">Choisis ton niveau de risque et de récompense</p>
+          </div>
+        </div>
+        <div class="overlap-group-wrapper">
+          <div class="overlap-2">
+            <div class="text-wrapper-5">Facile</div>
+            <img class="img" src="jugular.png" />
+            <p class="r-compense"><span class="span">Récompense : </span> <span id='prixFacile' class="text-wrapper-6">547$</span></p>
+            <div class="div-wrapper" onclick="handleSelectedLevel('facile')"><div class="text-wrapper-7">Livraison</div></div>
+          </div>
+        </div>
+        <div class="group-2">
+          <div class="overlap-2">
+            <div class="text-wrapper-5">Moyen</div>
+            <img class="img" src="sultan.png" />
+            <p class="r-compense"><span class="span">Récompense : </span> <span id='prixMoyen' class="text-wrapper-6">547$</span></p>
+            <div class="div-wrapper" onclick="handleSelectedLevel('moyen')"><div class="text-wrapper-7">Livraison</div></div>
+          </div>
+        </div>
+        <div class="group-3">
+          <div class="overlap-2">
+            <div class="text-wrapper-5">Difficile</div>
+            <img class="img" src="burrito.png" />
+            <p class="r-compense"><span class="span">Récompense : </span> <span id='prixDifficile' class="text-wrapper-6">547$</span></p>
+            <div class="div-wrapper" onclick="handleSelectedLevel('difficile')"><div class="text-wrapper-7">Livraison</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intégration du son -->
+  <audio id="explosionSound" src="macron.mp3"></audio>
+
+  <script>
+    document.querySelector(".cross").addEventListener("click", function () {
+      fetch(`https://${GetParentResourceName()}/closeUI`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      });
+    });
+
+    function handleSelectedLevel(level) {
+      fetch(`https://${GetParentResourceName()}/selectedLevel`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ level: level })
+      });
+    }
+
+    // Écoute les messages du NUI pour déclencher le son
+    window.addEventListener('message', function(event) {
+      if (event.data.action === "playSound") {
+        let audio = document.getElementById("explosionSound");
+        audio.volume = event.data.volume || 1.0;
+        audio.play();
+      }
+    });
+  </script>
+</body>
+</html>

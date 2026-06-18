@@ -1,0 +1,1729 @@
+[
+    {
+        "coordinates": {
+            "y": -218.26596069335936,
+            "z": 54.49143600463867,
+            "x": 94.65544128417968
+        },
+        "crafts": [
+            {
+                "globalDailyLimit": 5,
+                "successRate": 100,
+                "hideSuccessRate": false,
+                "time": 10,
+                "quantity": 10,
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "weed_4_oz"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "label": "weed_sativa1",
+                "item": "weed_sativa1"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "weed_4_oz"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "weed_sativa2",
+                "item": "weed_sativa2"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "weed_4_oz"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "weed_indica1",
+                "item": "weed_indica1"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "weed_4_oz"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "weed_indica2",
+                "item": "weed_indica2"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "weed_4_oz"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "weed_hybride1",
+                "item": "weed_hybride1"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "weed_4_oz"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "weed_hybride2",
+                "item": "weed_hybride2"
+            }
+        ],
+        "id": 1,
+        "name": "Weed"
+    },
+    {
+        "coordinates": {
+            "y": -1027.47998046875,
+            "z": 29.79999923706054,
+            "x": 133.50999450683598
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 5,
+                        "item": "cocaina1"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 1000,
+                "successRate": 10,
+                "quantity": 1,
+                "label": "crack_cocaine",
+                "item": "crack_cocaine"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "crack_cocaine"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "crackounce",
+                "item": "crackounce"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "crackounce"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "crack",
+                "item": "crack"
+            }
+        ],
+        "id": 2,
+        "name": "Laboratoire de crack"
+    },
+    {
+        "coordinates": {
+            "y": -1286.8919677734376,
+            "z": 29.13233757019043,
+            "x": 259.2551574707031
+        },
+        "crafts": [
+            {
+                "successRate": 100,
+                "hideSuccessRate": false,
+                "time": 0,
+                "ingredients": [],
+                "quantity": 1,
+                "label": "contrat",
+                "item": "contrat"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "cartedevisite",
+                "item": "cartedevisite"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "stickynote",
+                "item": "stickynote"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "printerdocument",
+                "item": "printerdocument"
+            }
+        ],
+        "id": 3,
+        "name": "Impression contrat"
+    },
+    {
+        "coordinates": {
+            "y": -1031.260009765625,
+            "z": 29.79999923706054,
+            "x": 145.52999877929688
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 24,
+                        "item": "gunpowder"
+                    },
+                    {
+                        "quantity": 48,
+                        "item": "metalscrap"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "ammo_pistol_box",
+                "item": "ammo_pistol_box"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 48,
+                        "item": "gunpowder"
+                    },
+                    {
+                        "quantity": 24,
+                        "item": "metalscrap"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "ammo_shotgun_box",
+                "item": "ammo_shotgun_box"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 48,
+                        "item": "gunpowder"
+                    },
+                    {
+                        "quantity": 40,
+                        "item": "metalscrap"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "ammo_rifle_box",
+                "item": "ammo_rifle_box"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 48,
+                        "item": "gunpowder"
+                    },
+                    {
+                        "quantity": 40,
+                        "item": "metalscrap"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "ammo_smg_box",
+                "item": "ammo_smg_box"
+            }
+        ],
+        "id": 4,
+        "name": "Munition"
+    },
+    {
+        "coordinates": {
+            "y": -1029.0799560546876,
+            "z": 29.79999923706054,
+            "x": 139.52999877929688
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "canon",
+                "item": "canon"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "ressort",
+                "item": "ressort"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 5,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "poignee_pistolet",
+                "item": "poignee_pistolet"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "mire",
+                "item": "mire"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 40,
+                "successRate": 100,
+                "quantity": 2,
+                "label": "moule_pistolet",
+                "item": "moule_pistolet"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "poignee_pistolet"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "canon"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "moule_pistolet"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "mire"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "ressort"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_pistol",
+                "item": "weapon_pistol"
+            }
+        ],
+        "id": 5,
+        "name": "Composants pistolets"
+    },
+    {
+        "coordinates": {
+            "y": -1025.22998046875,
+            "z": 29.79999923706054,
+            "x": 128.05999755859376
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "detendeur_aku"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "canon_aku"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "corps_aku"
+                    },
+                    {
+                        "quantity": 6,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 26000,
+                        "item": "money"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 60,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_compactrifle",
+                "item": "weapon_compactrifle"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "acier_compact"
+                    },
+                    {
+                        "quantity": 30,
+                        "item": "wood"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "detendeur_aku",
+                "item": "detendeur_aku"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "canon_aku",
+                "item": "canon_aku"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 4,
+                        "item": "acier_compact"
+                    },
+                    {
+                        "quantity": 20,
+                        "item": "wood"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "corps_aku",
+                "item": "corps_aku"
+            }
+        ],
+        "id": 6,
+        "name": "Assemblage d'AK-U"
+    },
+    {
+        "coordinates": {
+            "y": -1023.2999877929688,
+            "z": 29.79999923706054,
+            "x": 123.5
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 8,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 30,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "corps_canon_scie",
+                "item": "corps_canon_scie"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 6,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "corps_canon_scie"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 60,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_sawnoffshotgun",
+                "item": "weapon_sawnoffshotgun"
+            }
+        ],
+        "id": 7,
+        "name": "Assemblage du canon sciée"
+    },
+    {
+        "coordinates": {
+            "y": -1022.6047973632813,
+            "z": 29.79999923706054,
+            "x": 119.81566619873049
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "crosse_skorpion"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "chargeur_skorpion"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "corps_skorpion"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 40,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_minismg",
+                "item": "weapon_minismg"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "acier_compact"
+                    },
+                    {
+                        "quantity": 10,
+                        "item": "wood"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "crosse_skorpion",
+                "item": "crosse_skorpion"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 4,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "corps_skorpion",
+                "item": "corps_skorpion"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "chargeur_skorpion",
+                "item": "chargeur_skorpion"
+            }
+        ],
+        "id": 8,
+        "name": "Assemblage minismg"
+    },
+    {
+        "coordinates": {
+            "y": -1024.139892578125,
+            "z": 29.79999923706054,
+            "x": 115.80402374267578
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "chassis_uzi"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "corps_uzi"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 60,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_microsmg",
+                "item": "weapon_microsmg"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 4,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "chassis_uzi",
+                "item": "chassis_uzi"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 5,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "corps_uzi",
+                "item": "corps_uzi"
+            }
+        ],
+        "id": 9,
+        "name": "Assemblage uzi"
+    },
+    {
+        "coordinates": {
+            "y": -1027.2127685546876,
+            "z": 29.79999923706054,
+            "x": 114.03074645996094
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "frein_de_bouche",
+                "item": "frein_de_bouche"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 6,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "corps_tec9",
+                "item": "corps_tec9"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "corps_tec9"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "frein_de_bouche"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 60,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_machinepistol",
+                "item": "weapon_machinepistol"
+            }
+        ],
+        "id": 10,
+        "name": "Assemblage du tec9"
+    },
+    {
+        "coordinates": {
+            "y": -1032.270751953125,
+            "z": 29.79999923706054,
+            "x": 111.94718170166016
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "corps_ak47"
+                    },
+                    {
+                        "quantity": 6,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "crosse_ak47"
+                    },
+                    {
+                        "quantity": 27000,
+                        "item": "money"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "canon_ak47"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 40,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_assaultrifle",
+                "item": "weapon_assaultrifle"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "canon_ak47",
+                "item": "canon_ak47"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "acier_compact"
+                    },
+                    {
+                        "quantity": 20,
+                        "item": "plastic"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "crosse_ak47",
+                "item": "crosse_ak47"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 4,
+                        "item": "acier_compact"
+                    },
+                    {
+                        "quantity": 20,
+                        "item": "plastic"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "corps_ak47",
+                "item": "corps_ak47"
+            }
+        ],
+        "id": 11,
+        "name": "Assemblage d'une AK-47"
+    },
+    {
+        "coordinates": {
+            "y": -1036.7490234375,
+            "z": 29.79999923706054,
+            "x": 110.20175170898438
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "champagnebottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "champagne_glass",
+                "item": "champagne_glass"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "whiskeybottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "glass_of_whiskey",
+                "item": "glass_of_whiskey"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "cherenkovvodka"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "vodka2",
+                "item": "vodka2"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "rumbottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "rhum",
+                "item": "rhum"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "cognacbottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "cognacglass",
+                "item": "cognacglass"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "brandybottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "brandyglass",
+                "item": "brandyglass"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "whiskey"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "whiskeyglass",
+                "item": "whiskeyglass"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "tequila"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "tequila2",
+                "item": "tequila2"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "tequilabottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "tequila3",
+                "item": "tequila3"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "white_wine_bottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "vinoa",
+                "item": "vinoa"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "vine"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "vinorosso",
+                "item": "vinorosso"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "wine"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "wineglass",
+                "item": "wineglass"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "vodkabottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "vodkashot",
+                "item": "vodkashot"
+            }
+        ],
+        "id": 12,
+        "name": "Boisson bar"
+    },
+    {
+        "coordinates": {
+            "y": -1040.796630859375,
+            "z": 29.79999923706054,
+            "x": 108.64856719970705
+        },
+        "crafts": [
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "pinklady",
+                "item": "pinklady"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "sandisland",
+                "item": "sandisland"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "swimmingpool",
+                "item": "swimmingpool"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "cognacbottle"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "redking",
+                "item": "redking"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "mojito",
+                "item": "mojito"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "sexandhotbeaches",
+                "item": "sexandhotbeaches"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "legreenlove",
+                "item": "legreenlove"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "bubblewafe",
+                "item": "bubblewafe"
+            }
+        ],
+        "id": 13,
+        "name": "Hotsmoothie"
+    },
+    {
+        "coordinates": {
+            "y": -1044.97998046875,
+            "z": 29.79999923706054,
+            "x": 106.79000091552736
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "poignee_pistolet"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "ressort"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "unknown_metal"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "canon"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "mire"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 60,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_vintagepistol",
+                "item": "weapon_vintagepistol"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 3,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "mire",
+                "item": "mire"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "acier_compact"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "barillet",
+                "item": "barillet"
+            },
+            {
+                "ingredients": [],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "poignee_pistolet",
+                "item": "poignee_pistolet"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 30,
+                        "item": "acier"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 0,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "ressort",
+                "item": "ressort"
+            }
+        ],
+        "id": 14,
+        "name": "Assemblage pistolet vintage"
+    },
+    {
+        "coordinates": {
+            "y": -1050.1300048828126,
+            "z": 29.79999923706054,
+            "x": 105.5999984741211
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 35,
+                        "item": "acide_nitrique"
+                    },
+                    {
+                        "quantity": 20,
+                        "item": "acier"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 60,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "weapon_bzgas",
+                "item": "weapon_bzgas"
+            }
+        ],
+        "id": 15,
+        "name": "GAZ BZ"
+    },
+    {
+        "coordinates": {
+            "y": -1027.68994140625,
+            "z": 29.79999923706054,
+            "x": 151.3800048828125
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "wrench"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "toolbox"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "screwdriverset"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "advrepairkit",
+                "item": "advrepairkit"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "sponge"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "ammonia"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "cleaning_goods",
+                "item": "cleaning_goods"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "tronchese"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "copper_wire"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "lighter"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 30,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "advanced_lockpick",
+                "item": "advanced_lockpick"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "wrench"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "toolbox"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "screwdriverset"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 50,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "repair_toolkit",
+                "item": "repair_toolkit"
+            }
+        ],
+        "id": 16,
+        "name": "BRUCIE'S AUTOS"
+    },
+    {
+        "coordinates": {
+            "y": -1039.969970703125,
+            "z": 29.79999923706054,
+            "x": 156.2899932861328
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 5,
+                        "item": "cocaina1"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "coke_small_brick",
+                "item": "coke_small_brick"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "coke_small_brick"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "cocaine",
+                "item": "cocaine"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 10,
+                        "item": "empty_bag"
+                    },
+                    {
+                        "quantity": 1,
+                        "item": "cocaine"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "cocaine_baggy",
+                "item": "cocaine_baggy"
+            }
+        ],
+        "id": 17,
+        "name": "Laboratoire de cocaine."
+    },
+    {
+        "coordinates": {
+            "y": 1713.47607421875,
+            "z": 25.59189414978027,
+            "x": 2764.9951171875
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 20,
+                        "item": "raw_petrol"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "refined_petrol",
+                "item": "refined_petrol"
+            }
+        ],
+        "id": 18,
+        "name": "Petrol 1"
+    },
+    {
+        "coordinates": {
+            "y": 2798.462646484375,
+            "z": 40.38106536865234,
+            "x": 2681.84765625
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 3,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "washed_stone",
+                "item": "washed_stone"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 5,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "scrap_iron",
+                "item": "scrap_iron"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 7,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "rawgold",
+                "item": "rawgold"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 10,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "uncut_ruby",
+                "item": "uncut_ruby"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 15,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "uncut_sapphire",
+                "item": "uncut_sapphire"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 20,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "uncut_emerald",
+                "item": "uncut_emerald"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 25,
+                        "item": "pietra"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 25,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "uncut_diamond",
+                "item": "uncut_diamond"
+            }
+        ],
+        "id": 19,
+        "name": "Forge"
+    },
+    {
+        "coordinates": {
+            "y": 4728.3486328125,
+            "z": 42.14899444580078,
+            "x": 1710.05712890625
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "tabacco1"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 1,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "tabacco2",
+                "item": "tabacco2"
+            }
+        ],
+        "id": 20,
+        "name": "Transformmation du tabac"
+    },
+    {
+        "coordinates": {
+            "y": 4736.99267578125,
+            "z": 42.14545822143555,
+            "x": 1707.66064453125
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "tabacco2"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 1,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "cigarett",
+                "item": "cigarett"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 8,
+                        "item": "cigarett"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 1,
+                "successRate": 100,
+                "quantity": 1,
+                "label": "brand_pack",
+                "item": "brand_pack"
+            }
+        ],
+        "id": 21,
+        "name": "Assemblage des cigarettes"
+    },
+    {
+        "coordinates": {
+            "y": -133.82879638671876,
+            "z": 59.50624847412109,
+            "x": 179.79681396484376
+        },
+        "crafts": [
+            {
+                "quantity": 2,
+                "successRate": 100,
+                "hideSuccessRate": false,
+                "time": 15,
+                "globalDailyLimit": 1,
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "charbon"
+                    },
+                    {
+                        "quantity": 2,
+                        "item": "iron_bar"
+                    }
+                ],
+                "label": "acier",
+                "item": "acier"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 8,
+                        "item": "cigarett"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 25,
+                "successRate": 100,
+                "quantity": 2,
+                "label": "acier_compact",
+                "item": "acier_compact"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 2,
+                        "item": "scrap_steel"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 7,
+                "successRate": 100,
+                "quantity": 2,
+                "label": "iron_bar",
+                "item": "iron_bar"
+            },
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "charbon"
+                    },
+                    {
+                        "quantity": 3,
+                        "item": "copper"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 5,
+                "successRate": 100,
+                "quantity": 2,
+                "label": "copper_ingot",
+                "item": "copper_ingot"
+            }
+        ],
+        "id": 22,
+        "name": "Fabrication d'acier"
+    },
+    {
+        "coordinates": {
+            "y": 3074.941650390625,
+            "z": 41.94411849975586,
+            "x": 431.5413513183594
+        },
+        "crafts": [
+            {
+                "ingredients": [
+                    {
+                        "quantity": 1,
+                        "item": "trash_paper"
+                    }
+                ],
+                "hideSuccessRate": false,
+                "time": 5,
+                "successRate": 100,
+                "quantity": 10,
+                "label": "paperbag",
+                "item": "paperbag"
+            }
+        ],
+        "id": 23,
+        "name": "Traitement Sac LD Organics"
+    },
+    {
+        "coordinates": {
+            "y": -2900.306884765625,
+            "z": 5.90057849884033,
+            "x": 861.8128051757813
+        },
+        "crafts": [
+            {
+                "globalDailyLimit": 0,
+                "successRate": 100,
+                "hideSuccessRate": false,
+                "time": 2,
+                "quantity": 1,
+                "ingredients": [
+                    {
+                        "quantity": 50,
+                        "item": "paperbag"
+                    }
+                ],
+                "label": "cartons",
+                "item": "cartons"
+            }
+        ],
+        "id": 24,
+        "name": "LDO | Mise en cartons"
+    }
+]

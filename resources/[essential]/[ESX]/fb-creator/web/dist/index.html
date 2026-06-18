@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+    <script type="module" crossorigin src="./assets/index-9YuJ3IBn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfNHkxsK.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function(){
+        try {
+          const resource = (typeof GetParentResourceName === 'function') ? GetParentResourceName() : 'fb-creator';
+          const originalFetch = window.fetch;
+          const ID_KEYS = ['firstname','lastname','dateofbirth','sex','height'];
+          const state = { fbIdentity: {} };
+
+          function setKey(k, v){
+            if(!k) return;
+            const key = k.toLowerCase();
+            if(key.includes('prenom') || key.includes('firstname')) state.fbIdentity.firstname = String(v||'');
+            else if(key.includes('nom') || key.includes('lastname')) state.fbIdentity.lastname = String(v||'');
+            else if(key.includes('date') || key.includes('birth') || key.includes('dob')) state.fbIdentity.dateofbirth = String(v||'');
+            else if(key.includes('sexe') || key.includes('sex') || key.includes('gender')) state.fbIdentity.sex = String(v||'');
+            else if(key.includes('taille') || key.includes('height') || key.includes('size')) state.fbIdentity.height = Number(v||0);
+          }
+
+          function captureFromElement(el){
+            if(!el) return;
+            const ph = (el.placeholder||'').toLowerCase();
+            const nm = (el.name||'').toLowerCase();
+            const lbl = (el.labels && el.labels[0] && el.labels[0].textContent || '').toLowerCase();
+            const type = (el.type||'').toLowerCase();
+            const val = type === 'radio' ? (el.checked ? (lbl || el.value || '') : '') : el.value;
+            if(ph) setKey(ph, val);
+            if(nm) setKey(nm, val);
+            if(lbl) setKey(lbl, val);
+          }
+
+          function normalize(identity){
+            const out = Object.assign({}, identity);
+            if(out.sex){
+              const s = String(out.sex).toLowerCase();
+              out.sex = (s === 'femme' || s === 'female' || s === 'f' || s === '1') ? 'f' : 'm';
+            }
+            if(out.dateofbirth && !/^\d{4}-\d{2}-\d{2}$/.test(out.dateofbirth)){
+              const m = String(out.dateofbirth).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+              if(m) out.dateofbirth = `${m[3]}-${m[2]}-${m[1]}`;
+            }
+            if(typeof out.height !== 'number' || !out.height) out.height = 170;
+            return out;
+          }
+
+          async function sendIdentity(){
+            const payload = normalize(state.fbIdentity);
+            const hasAny = ID_KEYS.some(k => payload[k] !== undefined && payload[k] !== '' && payload[k] !== null);
+            if(!hasAny) return;
+            try {
+              await originalFetch(`https://${resource}/Identity`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            } catch(e) {}
+          }
+
+          document.addEventListener('input', function(e){
+            captureFromElement(e.target);
+          }, true);
+
+          document.addEventListener('click', function(e){
+            const t = e.target;
+            const txt = (t.textContent||'').toLowerCase();
+            if(/valider|validate|save|submit/.test(txt)){
+              sendIdentity();
+            }
+          }, true);
+
+          window.fetch = function(url, opts){
+            try {
+              if(typeof url === 'string' && /\/(ValidateCharacter|validateCharacter|Validate|validate|submit|finish)$/i.test(url)){
+                sendIdentity();
+              }
+            } catch(e) {}
+            return originalFetch.apply(this, arguments);
+          };
+          window.setEyeColorIndex = window.setEyeColorIndex || function(v){
+            try {
+              return originalFetch(`https://${resource}/updateEyeData`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eyeColor: Number(v)||0 }) })
+                .then(r=>r.json()).catch(()=>({status:'error'}));
+            } catch(e) { return Promise.resolve({status:'error'}); }
+          };
+          window.setEyeBrowsIndex = window.setEyeBrowsIndex || function(v){
+            try {
+              return originalFetch(`https://${resource}/updateEyeData`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eyeBrows: Number(v)||0 }) })
+                .then(r=>r.json()).catch(()=>({status:'error'}));
+            } catch(e) { return Promise.resolve({status:'error'}); }
+          };
+          window.setEyeBrowsOpacity = window.setEyeBrowsOpacity || function(v){
+            try {
+              return originalFetch(`https://${resource}/updateEyeData`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eyeBrowsOpacity: Number(v)||0 }) })
+                .then(r=>r.json()).catch(()=>({status:'error'}));
+            } catch(e) { return Promise.resolve({status:'error'}); }
+          };
+          window.setEyeBrowsColorIndex = window.setEyeBrowsColorIndex || function(v){
+            try {
+              return originalFetch(`https://${resource}/updateEyeData`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eyeBrowsColor: Number(v)||0 }) })
+                .then(r=>r.json()).catch(()=>({status:'error'}));
+            } catch(e) { return Promise.resolve({status:'error'}); }
+          };
+          window.setEyeBrowsOpacityIndex = window.setEyeBrowsOpacityIndex || function(v){
+            try {
+              return originalFetch(`https://${resource}/updateEyeData`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eyeBrowsOpacity: Number(v)||0 }) })
+                .then(r=>r.json()).catch(()=>({status:'error'}));
+            } catch(e) { return Promise.resolve({status:'error'}); }
+          };
+        } catch(e) {}
+      })();
+    </script>
+  </body>
+</html>

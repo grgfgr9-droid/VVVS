@@ -1,0 +1,363 @@
+@import"https://fonts.googleapis.com/css?family=Poppins:200,400,500,600,700";
+@import"https://fonts.googleapis.com/css2?family=Open+Sans&display=swap";
+body{
+    overflow:hidden;
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale
+}
+code{
+    font-family:source-code-pro,Menlo,Monaco,Consolas,Courier New,monospace
+}
+
+body *,:after,:before{
+  font-family:var(--font-family),sans-serif;
+}
+
+:root{
+  --black: rgba(0, 0, 0, 1);
+  --black-40: rgba(0, 0, 0, .4);
+  --black-60: rgba(0, 0, 0, .6);
+  --black2-10: rgba(2, 2, 2, .1);
+  --black2-20: rgba(2, 2, 2, .2);
+  --black2-30: rgba(2, 2, 2, .3);
+  --black2-40: rgba(2, 2, 2, .4);
+  --black2-50: rgba(2, 2, 2, .5);
+  --black2-60: rgba(2, 2, 2, .6);
+  --black2-70: rgba(2, 2, 2, .7);
+  --black2-80: rgba(2, 2, 2, .8);
+  --black2-90: rgba(2, 2, 2, .9);
+  --black14-85: rgba(14, 14, 14, .85);
+  --noir-85: rgba(20, 20, 20, .851);
+  --grey: rgb(127, 127, 127);
+  --global-main-color-dark-50: rgba(32, 4, 51, .5);
+  --global-main-color: rgba(83, 18, 127, 1);
+  --global-main-color-10: rgba(83, 18, 127, .1);
+  --global-main-color-20: rgba(83, 18, 127, .2);
+  --global-main-color-30: rgba(83, 18, 127, .3);
+  --global-main-color-40: rgba(83, 18, 127, .4);
+  --global-main-color-50: rgba(83, 18, 127, .5);
+  --global-main-color-60: rgba(83, 18, 127, .6);
+  --global-main-color-70: rgba(83, 18, 127, .7);
+  --global-main-color-80: rgba(83, 18, 127, .8);
+  --global-main-color-90: rgba(83, 18, 127, .9);
+  --orange: #c96e06;
+  --light-orange: #b27935;
+  --green: #358e75;
+  --green2: #2bad6e;
+  --green-40: rgba(43, 173, 110, .4);
+  --red: #c33131;
+  --red-40: rgba(195, 49, 49, .4);
+  --blue: #3974c8;
+  --blue-40: #3975c83f;
+  --dark-blue: rgba(61, 112, 184, .6);
+  --dark-blue2: rgba(12, 56, 119, .6);
+  --white: rgba(255, 255, 255, 1);
+  --white-90: rgba(255, 255, 255, .9);
+  --white-80: rgba(255, 255, 255, .8);
+  --white-70: rgba(255, 255, 255, .7);
+  --white-50: rgba(255, 255, 255, .5);
+  --white-30: rgba(255, 255, 255, .3);
+  --degrade-violet: linear-gradient(360deg, rgba(83, 18, 127, .15) 0%, rgba(2, 2, 2, 0) 100%, rgba(2, 2, 2, 0) 100%);
+  --degrade-violet2: linear-gradient( 360deg, rgba(127, 18, 18, .15) 0%, rgba(2, 2, 2, 0) 100%, rgba(2, 2, 2, 0) 100% );
+  --degrade-violet-housebuilding: linear-gradient( 90deg, rgba(83, 18, 127, .36) 0%, rgba(2, 2, 2, .36) 0%, rgba(83, 18, 127, .31) 100% );
+  --degrade-rouge: linear-gradient(to right, rgba(2, 2, 2, .4), rgba(171, 27, 27, .31));
+  --degrade-bleu: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(36, 48, 62, .31) 100%);
+  --degrade-orange: linear-gradient(to right, rgba(2, 2, 2, .36) 0%, rgba(171, 96, 27, .31) 100%);
+  --degrade-vert: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(26, 102, 65, 031) 100%);
+  --degrade-brown: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(80, 49, 21, .31) 100%);
+  --degrade-cyan: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(0, 255, 255, .31) 100%);
+  --degrade-gray: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(128, 128, 128, .31) 100%);
+  --degrade-pink: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(255, 192, 203, .31) 100%);
+  --degrade-purple: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(128, 0, 128, .31) 100%);
+  --degrade-violet: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(238, 130, 238, .31) 100%);
+  --degrade-white: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(255, 255, 255, .31) 100%);
+  --degrade-yellow: linear-gradient(to right, rgba(2, 2, 2, .4) 0%, rgba(255, 193, 7, .31) 100%);
+  --font-family: "Poppins";
+  --font-family-bold: "Poppins-Bold";
+  --font-family-medium: "Poppins-Medium";
+  --font-family-regular: "Poppins-Regular"
+}
+
+body {
+  background: transparent !important;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.medic-layout {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  width: 30%;
+  height: 80%;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: transparent !important; 
+  box-shadow: none !important; 
+}
+
+.medic-menu {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 20px;
+  position: relative;
+  top: -40px;
+}
+
+
+.core-button {
+  background-color: rgba(73, 73, 73, 0.7);
+  color: #fff;
+  border: none;
+  padding: 10px 30px; 
+  font-size: 1.5vh; 
+  border-radius:.25vh;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.core-button:hover {
+  transition: background-color .2s;
+  background-color: #0202024d;
+}
+
+.core-button.active {
+  background-color: rgba(0, 0, 0, 0.705);
+  border: 1px solid #fff;
+}
+
+
+.skeleton-part {
+  position: absolute;
+  text-align: center;
+  color: #fff;
+  width: 200px; 
+  z-index: 3;
+}
+
+.skeleton-part.head {
+  top: -18%;
+  left: 36.1%;
+}
+
+.skeleton-part.torso {
+  top: 9%;
+  left: 36.1%;
+}
+
+.skeleton-part.abdomen {
+  top: 30%;
+  left: 36.1%;
+}
+
+.skeleton-part.left-arm {
+  top: 25%;
+  left: -2%;
+}
+
+.skeleton-part.right-arm {
+  top: 25%;
+  left: 74%;
+}
+
+.skeleton-part.left-leg {
+  top: 75%;
+  left: 3%;
+}
+
+.skeleton-part.right-leg {
+  top: 75%;
+  left: 69%;
+}
+
+.part-name {
+  background-color: rgba(0, 0, 0, 0.6); 
+  padding: 0; 
+  font-size: 1.1vh; 
+  height: 20px; 
+  margin: 0; 
+  width: 80%; 
+  z-index: 4;
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+}
+
+
+.part-container {
+  position: relative;
+  margin-top: 2px;
+  z-index: 3;
+}
+
+.part-background {
+  background-color: rgba(0, 0, 0, 0.6); 
+  padding: 0; 
+  width: 80%; 
+  height: 20px; 
+  position: relative;
+  margin: 0;
+}
+
+.progress-bar-container {
+  position: relative;
+  width: 100%; 
+  height: 100%; 
+  background-color: #00000000; 
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%; 
+  background-color: #2bad6e; 
+  transition: width 0.5s ease-in-out;
+}
+
+.progress-bar.orange {
+  background-color: #ffa500; 
+}
+
+.progress-bar.red {
+  background-color: #c33131;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 1.2vh;
+  z-index: 5;
+}
+
+.part-name.orange, .part-background.orange {
+  border: 2px solid #ffa500; 
+}
+
+.part-name.red, .part-background.red {
+  border: 2px solid #c33131; 
+}
+
+.skeleton {
+  position: relative;
+  width: 100%;
+  height: 60%;
+}
+
+.skeleton-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative; 
+  width: 100%;
+  margin-bottom: 80px;  
+}
+
+.skeleton-image {
+  position: relative;
+  width: 300px; 
+  height: auto; 
+  transform: scale(1.3); 
+  transform-origin: center; 
+  margin: 0 auto; 
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.general-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80%; 
+  margin-left: auto;
+  margin-right: auto; 
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 5px;
+  position: relative; 
+  top: 100px; 
+}
+
+.info {
+  display: flex;
+  align-items: center;
+}
+
+.info .icon {
+  width: 25px;
+  height: 25px;
+  margin-right: 2vh; 
+  color: #ffffff; 
+}
+
+.value {
+  font-size: 1.5em;
+  color: #fff;
+}
+
+.max {
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bar {
+  width: 2px; 
+  height: 30px; 
+  background-color: rgba(255, 255, 255, 0.5); 
+  margin: 0 10px; 
+}
+
+.info.health .icon {
+  margin-right:7px; 
+}
+
+.info.temperature .icon {
+  margin-right: 0px;
+}
+
+.info.hydration .icon {
+  margin-right: 0px;
+}
+
+.info.food .icon {
+  margin-right: 5px; 
+}
+
+.info.food .value {
+  color: #ff7f50; 
+}
+
+.info.health .value {
+  color: #2bad6e; 
+  
+}
+
+.info.hydration .value {
+  color: #3974c8; 
+}
+
+.info .max {
+  color: rgba(255, 255, 255, 0.6); 
+}
+
+.general-info, 
+.info .value, 
+.info .max, .progress-bar-container, .part-name {
+  cursor: default; 
+  user-select: none; 
+}

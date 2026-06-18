@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="tablet" style="display: none;">
+        <div class="tablet-bezel">
+            <div class="camera-dot"></div>
+            <div class="power-button"></div>
+            <div class="volume-button"></div>
+            
+            <div class="interface-container">
+                <div class="screen-glare"></div>
+                <div class="status-bar">
+                    <div class="time" id="system-time">12:00</div>
+                    <div class="status-icons">
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                </div>
+
+                <div class="app-content">
+                    <!-- Home Screen: Race List -->
+                    <div id="home-screen">
+                        <div class="header">
+                            <div class="logo-area">
+                                <div class="logo-icon">
+                                    <i class="fa-solid fa-flag-checkered"></i>
+                                </div>
+                                <div class="logo-text">
+                                    <span class="brand">MANNY</span>
+                                    <span class="product">RACING</span>
+                                </div>
+                            </div>
+                            <div class="race-info">
+                                <div class="race-label">SÉLECTIONNER UNE COURSE</div>
+                                <h1>CIRCUITS</h1>
+                            </div>
+                        </div>
+                        <div class="content-wrapper">
+                            <div class="scroll-area">
+                                <div id="race-list" class="race-grid">
+                                    <!-- Race items will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Screen -->
+                    <div id="leaderboard-screen" style="display: none;">
+                        <div class="header">
+                            <div class="logo-area" id="back-button" style="cursor: pointer;">
+                                <div class="logo-icon" style="background: #333;">
+                                    <i class="fas fa-arrow-left"></i>
+                                </div>
+                                <div class="logo-text">
+                                    <span class="brand">RETOUR</span>
+                                    <span class="product">LISTE</span>
+                                </div>
+                            </div>
+                            <div class="race-info">
+                                <div class="race-label">CLASSEMENT</div>
+                                <h1 id="race-name">NOM DE LA COURSE</h1>
+                            </div>
+                        </div>
+                        
+                        <div class="content-wrapper">
+                            <div class="table-header">
+                                <div class="col-rank">#</div>
+                                <div class="col-pilot">PILOTE</div>
+                                <div class="col-time">TEMPS</div>
+                                <div class="col-gap">ECART</div>
+                                <div class="col-vehicle">VÉHICULE</div>
+                            </div>
+                            <div class="scroll-area">
+                                <table id="leaderboard-table">
+                                    <tbody>
+                                        <!-- Rows will be added here via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="footer">
+                            <div class="footer-stats">
+                                <i class="fas fa-users"></i>
+                                <span>PILOTES: <b id="total-count">0</b></span>
+                            </div>
+                            <div class="key-hint">
+                                <span class="key">ESC</span>
+                                <span>FERMER</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="home-indicator"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Simple clock script
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('system-time').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

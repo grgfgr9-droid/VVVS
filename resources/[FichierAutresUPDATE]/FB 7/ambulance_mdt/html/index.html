@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS MDT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="mdt-container" style="display: none;">
+        <div id="screen-content">
+            <!-- Login Page -->
+            <div id="login-page">
+                <div class="login-box">
+                    <img src="assets/logo.png" alt="EMS Logo" class="logo">
+                    <h2>IDENTIFIANT EMS</h2>
+                    <input type="text" id="username" placeholder="Identifiant">
+                    <input type="password" id="password" placeholder="Mot de passe">
+                    <button onclick="login()">CONNEXION</button>
+                    <p id="login-error" class="error-msg"></p>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboard-page" style="display: none;">
+                
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <img src="assets/logo.png" alt="Logo">
+                    </div>
+                    <nav>
+                        <button onclick="toggleSubmenu('general-submenu')"><i class="fas fa-layer-group"></i> Général <i class="fas fa-chevron-down" style="float: right; margin-top: 4px;"></i></button>
+                        <div id="general-submenu" style="display: none; background: rgba(0,0,0,0.2);">
+                            <button onclick="showPage('home')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Accueil</button>
+                            <button onclick="showPage('search-person')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Patients</button>
+                            <button onclick="showPage('ambulance-force')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Effectif</button>
+                        </div>
+
+                        <button onclick="toggleSubmenu('rapports-submenu')"><i class="fas fa-file-medical"></i> Dossiers <i class="fas fa-chevron-down" style="float: right; margin-top: 4px;"></i></button>
+                        <div id="rapports-submenu" style="display: none; background: rgba(0,0,0,0.2);">
+                            <button onclick="showPage('reports')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Tous les rapports</button>
+                        </div>
+                    </nav>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Deconnexion</button>
+                </div>
+
+                <div class="main-content">
+                    
+                    <!-- Home Section -->
+                    <div id="home-section" class="page-section">
+                        <div class="header-profile">
+                            <div class="profile-text">
+                                <span id="header-officer-name">Ambulancier</span>
+                                <span id="header-officer-rank">Grade</span>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                        </div>
+
+                        <h1>Tableau de Bord</h1>
+                        
+                        <!-- Officer Profile Card -->
+                        <div class="officer-profile-card" style="background: #3b4252; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #4c566a; padding-bottom: 10px; margin-bottom: 15px;">
+                                <h2 style="margin: 0; font-size: 1.2em; color: #eceff4;"><i class="fas fa-id-card"></i> Informations Personnel</h2>
+                                <button onclick="openOfficerProfileModal()" class="action-btn" style="padding: 5px 15px; font-size: 0.9em;">Modifier Profil</button>
+                            </div>
+                            <div class="profile-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Matricule</label>
+                                    <p id="home-matricule" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Nom</label>
+                                    <p id="home-lastname" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Prenom</label>
+                                    <p id="home-firstname" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Téléphone</label>
+                                    <p id="home-phone" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <h3 style="margin: 0;">Bloc Note Personnel</h3>
+                                    <button onclick="saveOfficerNote()" style="width: auto; padding: 5px 10px; font-size: 0.8em; margin: 0;">Sauvegarder</button>
+                                </div>
+                                <textarea id="officer-personal-note" placeholder="Vos notes personnelles..." style="width: 100%; height: 200px; background: #3b4252; border: 1px solid #4c566a; color: #eceff4; padding: 10px; border-radius: 4px; resize: none; box-sizing: border-box;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Person Section -->
+                    <div id="search-person-section" class="page-section" style="display: none;">
+                        <h1>Recherche Patient</h1>
+                        <div class="search-bar">
+                            <input type="text" id="search-person-input" placeholder="Nom ou Prenom...">
+                            <button onclick="searchPerson()"><i class="fas fa-search"></i> Rechercher</button>
+                        </div>
+                        <button class="action-btn" style="margin-top: 10px;" onclick="showPage('register-citizen')"><i class="fas fa-user-plus"></i> Créer Dossier Patient</button>
+                        <div id="person-results"></div>
+                    </div>
+
+                    <!-- Register Citizen Section -->
+                    <div id="register-citizen-section" class="page-section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h1>Dossier Patient</h1>
+                            <button class="action-btn" onclick="showPage('search-person')">Retour</button>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; height: 700px;">
+                            <!-- Left: Search & List -->
+                            <div style="flex: 1; background: #2e3440; padding: 20px; border-radius: 8px; display: flex; flex-direction: column;">
+                                <h3>1. Rechercher un individu</h3>
+                                <p style="color: #d8dee9; font-size: 0.9em; margin-bottom: 15px;">Recherchez une personne non enregistrée.</p>
+                                <div class="search-bar" style="margin-bottom: 15px;">
+                                    <input type="text" id="register-search-input" placeholder="Nom ou Prenom..." style="width: 100%;">
+                                    <button onclick="searchUnregistered()" style="width: auto;"><i class="fas fa-search"></i></button>
+                                </div>
+                                <div id="register-results" style="flex: 1; overflow-y: auto; padding-right: 5px;">
+                                    <!-- Results populated here -->
+                                    <p style="text-align: center; color: #666;">Les resultats s'afficheront ici.</p>
+                                </div>
+                            </div>
+
+                            <!-- Right: Form -->
+                            <div style="flex: 1; background: #2e3440; padding: 20px; border-radius: 8px; display: flex; flex-direction: column;">
+                                <h3>2. Fiche Médicale</h3>
+                                <div id="register-form-container" style="display: none; flex-direction: column; height: 100%;">
+                                    <input type="hidden" id="reg-identifier">
+                                    
+                                    <div class="register-photo-section">
+                                        <div class="photo-container">
+                                            <img id="reg-preview-img" src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png">
+                                        </div>
+                                        <div class="photo-input-wrapper">
+                                             <i class="fas fa-link"></i>
+                                             <input type="text" id="reg-photo-url" placeholder="URL de la photo (JPG/PNG)" oninput="updateRegPreview(this.value)">
+                                        </div>
+                                    </div>
+
+                                    <div class="register-form-grid">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-user"></i> Prenom</label>
+                                            <input type="text" id="reg-firstname" class="mdt-input" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><i class="fas fa-user"></i> Nom</label>
+                                            <input type="text" id="reg-lastname" class="mdt-input" readonly>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label><i class="fas fa-birthday-cake"></i> Date de Naissance</label>
+                                            <input type="text" id="reg-dob" class="mdt-input" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><i class="fas fa-venus-mars"></i> Sexe</label>
+                                            <input type="text" id="reg-sex" class="mdt-input" readonly>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label><i class="fas fa-phone"></i> Telephone</label>
+                                            <input type="text" id="reg-phone" class="mdt-input">
+                                        </div>
+                                        <div class="form-group">
+                                             <label><i class="fas fa-tint"></i> Groupe Sanguin</label>
+                                             <input type="text" id="reg-blood-type" class="mdt-input">
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label><i class="fas fa-notes-medical"></i> Allergies</label>
+                                            <input type="text" id="reg-allergies" class="mdt-input">
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label><i class="fas fa-file-medical-alt"></i> Notes Médicales</label>
+                                            <textarea id="reg-medical-notes" class="mdt-input" style="height: 100px; resize: none;"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: auto;">
+                                        <button onclick="submitFullRegistration()" class="submit-btn"><i class="fas fa-check"></i> VALIDER LE DOSSIER</button>
+                                    </div>
+                                </div>
+                                <div id="register-form-placeholder" style="flex: 1; display: flex; align-items: center; justify-content: center; color: #666;">
+                                    <p>Selectionnez une personne dans la liste pour remplir la fiche.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Section -->
+                    <div id="reports-section" class="page-section" style="display: none;">
+                        <h1 id="reports-page-title">Rapports Médicaux</h1>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div id="report-actions-container" style="display: flex; gap: 10px;">
+                                <button class="action-btn" onclick="openNewReportModal('intervention')" style="margin: 0;">+ Rapport Intervention</button>
+                            </div>
+                            <div class="search-bar" style="margin: 0; width: 300px;">
+                                <input type="text" id="report-search-input" placeholder="Rechercher un rapport..." onkeyup="filterReports()" style="width: 100%;">
+                            </div>
+                        </div>
+                        <div id="reports-list-full"></div>
+                    </div>
+
+                    <!-- Citizen Profile Section -->
+                    <div id="citizen-profile-section" class="page-section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h1 id="profile-name" style="margin: 0; font-size: 2em; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">Nom Prenom</h1>
+                            <div>
+                                <button class="action-btn" onclick="openEditPatientModal()" style="padding: 10px 20px; font-size: 1em; margin-right: 10px; background-color: #d08770;"><i class="fas fa-edit"></i> Modifier</button>
+                                <button class="action-btn" onclick="showPage('search-person')" style="padding: 10px 20px; font-size: 1em;"><i class="fas fa-arrow-left"></i> Retour</button>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-layout">
+                            <!-- Left Column: Mugshot & Basic Info -->
+                            <div class="profile-left-col">
+                                <div class="mugshot-container">
+                                    <img id="profile-mugshot" src="assets/logo2.png" alt="Mugshot" onerror="this.src='assets/logo2.png'">
+                                    <button class="update-mugshot-btn" onclick="openUpdateMugshotModal()"><i class="fas fa-camera"></i></button>
+                                </div>
+
+                                <div class="profile-info-list">
+                                    <div class="info-group">
+                                        <label>Sexe</label>
+                                        <p id="profile-sex">H</p>
+                                    </div>
+                                    <div class="info-group">
+                                        <label>Naissance</label>
+                                        <p id="profile-dob">01/01/2000</p>
+                                    </div>
+                                    <div class="info-group">
+                                        <label>Taille</label>
+                                        <p id="profile-height">180 cm</p>
+                                    </div>
+                                    <div class="info-group">
+                                        <label>Telephone</label>
+                                        <p id="profile-phone">555-0100</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Middle Column: Medical Info -->
+                            <div class="profile-middle-col">
+                                <div class="info-card">
+                                    <h3><i class="fas fa-tint"></i> Groupe Sanguin</h3>
+                                    <p id="profile-blood-type" class="blood-type-display">Inconnu</p>
+                                </div>
+                                <div class="info-card">
+                                    <h3><i class="fas fa-allergies"></i> Allergies</h3>
+                                    <p id="profile-allergies">Aucune</p>
+                                </div>
+                                <div class="info-card" style="flex: 1;">
+                                    <h3><i class="fas fa-notes-medical"></i> Notes Médicales</h3>
+                                    <p id="profile-medical-notes">RAS</p>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Medical History -->
+                            <div class="profile-right-col">
+                                <div class="section-header">
+                                    <h3>Historique Médical</h3>
+                                    <button class="small-btn" onclick="openAddMedicalEntryModal()"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <div id="medical-history-list" class="scrollable-list">
+                                    <!-- Medical entries -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ambulance Force Section -->
+                    <div id="ambulance-force-section" class="page-section" style="display: none;">
+                        <h1>Effectif Ambulancier</h1>
+                        <div id="ambulance-force-list" class="grid-list"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals (Simplified for EMS) -->
+    <!-- New Report Modal -->
+    <div id="new-report-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('new-report-modal')">&times;</span>
+            <h2 id="new-report-title">Nouveau Rapport</h2>
+            <div class="form-group">
+                <label>Titre</label>
+                <input type="text" id="report-title" placeholder="Titre du rapport...">
+            </div>
+            <div class="form-group">
+                <label>Description / Soins</label>
+                <textarea id="report-description" placeholder="Details de l'intervention..." style="height: 150px;"></textarea>
+            </div>
+            <button onclick="submitReport()" class="submit-btn">Enregistrer</button>
+        </div>
+    </div>
+
+    <!-- Officer Profile Modal -->
+    <div id="officer-profile-modal" class="modal">
+        <div class="modal-content" style="width: 400px;">
+            <span class="close-modal" onclick="closeModal('officer-profile-modal')">&times;</span>
+            <h2>Modifier Profil</h2>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <img id="officer-preview-img" src="assets/default_avatar.png" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #5e81ac;">
+                
+                <div class="form-group" style="width: 100%;">
+                    <label>Nom complet (Lecture seule)</label>
+                    <input type="text" id="officer-fullname" readonly style="width: 100%; background: #2e3440; color: #8891a0;">
+                </div>
+
+                <div class="form-group" style="width: 100%;">
+                    <label>Matricule</label>
+                    <input type="text" id="officer-matricule" placeholder="EMS-001" style="width: 100%;">
+                </div>
+
+                <div class="form-group" style="width: 100%;">
+                    <label>Numéro de téléphone</label>
+                    <input type="text" id="officer-phone" placeholder="555-0000" style="width: 100%;">
+                </div>
+
+                <div class="form-group" style="width: 100%;">
+                    <label>URL de la photo</label>
+                    <input type="text" id="officer-photo-url" placeholder="https://..." oninput="document.getElementById('officer-preview-img').src = this.value || 'assets/default_avatar.png'" style="width: 100%;">
+                </div>
+                
+                <button onclick="submitOfficerProfile()" class="submit-btn" style="width: 100%;">Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Details Modal -->
+    <div id="report-details-modal" class="modal">
+        <div class="modal-content report-viewer">
+            <span class="close-modal" onclick="closeModal('report-details-modal')">&times;</span>
+            <div id="report-details-content"></div>
+        </div>
+    </div>
+
+    <!-- Update Mugshot Modal -->
+    <div id="update-mugshot-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('update-mugshot-modal')">&times;</span>
+            <h2>Mettre à jour la photo</h2>
+            <div class="form-group">
+                <label>URL de l'image</label>
+                <input type="text" id="new-mugshot-url" placeholder="https://..." style="width: 100%;">
+            </div>
+            <button onclick="submitMugshotUpdate()" class="submit-btn">Valider</button>
+        </div>
+    </div>
+
+    <!-- Add Medical Entry Modal -->
+    <div id="add-medical-entry-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('add-medical-entry-modal')">&times;</span>
+            <h2>Ajouter une entrée médicale</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="text" id="entry-date" readonly style="background: #3b4252; color: #8891a0; border: 1px solid #4c566a;">
+                </div>
+                <div class="form-group">
+                    <label>Médecin</label>
+                    <input type="text" id="entry-doctor" readonly style="background: #3b4252; color: #8891a0; border: 1px solid #4c566a;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Raison de la visite</label>
+                <input type="text" id="entry-reason" placeholder="Ex: Douleurs abdominales, Accident...">
+            </div>
+            <div class="form-group">
+                <label>Titre</label>
+                <input type="text" id="entry-title" placeholder="Ex: Consultation, Urgence...">
+            </div>
+            <div class="form-group">
+                <label>Détails</label>
+                <textarea id="entry-description" placeholder="Observations, soins effectués..." style="height: 100px;"></textarea>
+            </div>
+            <button onclick="submitMedicalEntry()" class="submit-btn">Ajouter au dossier</button>
+        </div>
+    </div>
+
+    <!-- Edit Patient Modal -->
+    <div id="edit-patient-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('edit-patient-modal')">&times;</span>
+            <h2>Modifier Dossier Patient</h2>
+            <div class="form-group">
+                <label>Téléphone</label>
+                <input type="text" id="edit-patient-phone">
+            </div>
+            <div class="form-group">
+                <label>Groupe Sanguin</label>
+                <select id="edit-patient-blood" style="width: 100%; padding: 10px; background: #3b4252; color: #eceff4; border: 1px solid #4c566a; border-radius: 4px;">
+                    <option value="Inconnu">Inconnu</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Allergies</label>
+                <textarea id="edit-patient-allergies" style="height: 60px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Notes Médicales</label>
+                <textarea id="edit-patient-notes" style="height: 100px;"></textarea>
+            </div>
+            <button onclick="submitPatientUpdate()" class="submit-btn">Sauvegarder</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

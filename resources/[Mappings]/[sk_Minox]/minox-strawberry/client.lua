@@ -1,0 +1,5 @@
+CreateThread(function()
+    local oldinterior = GetInteriorAtCoordsWithType(-11.8291473, -1437.68835, 30.1057854, 'v_franklins')
+    DisableInterior(oldinterior, true)
+    UnpinInterior(oldinterior)
+end)

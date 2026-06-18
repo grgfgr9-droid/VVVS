@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto-École Flashback</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <!-- Interface théorique -->
+  <div id="quiz" class="hidden">
+    <div class="card">
+      <button class="close-btn" id="closeQuiz"><i class="fas fa-times"></i></button>
+      <h1><i class="fas fa-graduation-cap"></i> Examen Théorique</h1>
+      <div class="quiz-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Question 1/2</div>
+      </div>
+      <div class="question-container">
+        <p id="question">Question ici</p>
+      </div>
+      <div id="answers" class="answers-container"></div>
+      <button id="nextBtn"><i class="fas fa-arrow-right"></i> Suivant</button>
+    </div>
+  </div>
+
+  <!-- Interface d'examen pratique -->
+  <!-- <div id="drive" class="hidden">
+    REMOVED
+  </div> -->
+
+  <script src="script.js"></script>
+</body>
+</html>

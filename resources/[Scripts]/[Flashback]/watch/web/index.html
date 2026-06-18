@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css?family=Rajdhani:600" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css">
+    <link href="build/css/ui.css" rel="stylesheet" type="text/css">
+    <script src="build/js/watchplayer.js"></script>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="screenwatch-container" class="hidden">
+        <div id="screenwatch-content">
+            <img id="screenshot-display" src="" alt="Screenshot du joueur" />
+            <div id="loading">Chargement...</div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('message', function(event) {
+            if (event.data.action === 'openLink') {
+                window.invokeNative('openUrl', event.data.link);
+            }
+        });
+    </script>
+</body>
+</html>

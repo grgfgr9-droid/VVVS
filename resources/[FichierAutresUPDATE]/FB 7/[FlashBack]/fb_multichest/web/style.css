@@ -1,0 +1,447 @@
+#ui-container {
+    display: none; /* Masquer l'UI par défaut */
+}
+
+.container {
+    max-width: 2200px;
+    margin: 0;
+    margin-left: auto;
+    margin-top: 5%;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+.frame {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 15px;  
+    position: relative;
+    width: 727.5px;  
+    max-height: 950px;  
+    overflow-y: auto;
+    margin-right: 150px;  
+    padding: 15px;  
+    box-sizing: border-box;
+}
+
+.frame .div {
+    display: flex;
+    flex-direction: column;
+    width: 210px;  
+    height: 210px;  
+    align-items: center;
+    position: relative;
+    background-color: #00000066;
+    border-radius: 4.5px;  
+    box-shadow: 0px 6px 6px #00000040;  
+    margin: 0;
+    padding: 0;
+}
+
+.frame .div-2 {
+    display: flex;
+    flex-wrap: wrap;
+    width: 79.5px;  
+    align-items: center;
+    justify-content: center;
+    gap: 7.5px 7.5px;  
+    position: relative;
+    margin-top: 30px;  
+}
+
+.frame .padlock {
+    position: relative;
+    width: 60px;  
+    height: 60px;  
+}
+
+.frame .div-3 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7.5px;  
+    position: relative;
+    margin-top: 15px;  
+}
+
+.frame .text-wrapper {
+    position: relative;
+    width: fit-content;
+    margin-top: -1.5px;  
+    font-family: "Inter-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 15px;  
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.text-wrapperAdd {
+    cursor: pointer;
+    position: relative;
+    width: fit-content;
+    margin-top: -1.5px;  
+    font-family: "Inter-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 15px;  
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.frame .div-4 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.frame .div-wrapper {
+    display: flex;
+    width: 105px;  
+    height: 37.5px;  
+    align-items: center;
+    justify-content: center;
+    gap: 15px;  
+    padding: 9px 22.5px;  
+    position: relative;
+    background-color: #630f8ff2;
+    border-radius: 0px 0px 0px 4.5px;  
+}
+
+.frame .text-wrapper-2 {
+    position: relative;
+    width: fit-content;
+    text-shadow: 0px 6px 6px #00000040;  
+    font-family: "Inter-ExtraBold", Helvetica;
+    font-weight: 800;
+    color: #ffffff;
+    font-size: 12px;  
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.frame .div-wrapper-2 {
+    display: flex;
+    width: 105px;  
+    height: 37.5px;  
+    align-items: center;
+    justify-content: center;
+    gap: 15px;  
+    padding: 9px 24px;  
+    position: relative;
+    background-color: #07ca69;
+    border-radius: 0px 0px 4.5px 0px;  
+}
+
+.frame .div-wrapper, .div-wrapper-2, .div-wrapper {
+    cursor: pointer;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.search-bar {
+    width: 300px;  
+    padding: 12px;  
+    border-radius: 0.27vh;  
+    margin: 0;
+    font-size: 24px;  
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 0.135vh solid rgba(0, 0, 0, 0);  
+    display: flex;
+    position: fixed;
+    top: 65px;  
+    right: 180px;  
+}
+
+.search-bar::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 19.5px;  
+}
+
+.search-bar:focus {
+    border: 0.135vh solid white;  
+    background-color: rgba(0, 0, 0, 0.6);
+    outline: none;
+    color: white;
+}
+
+.no-results {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 30px;  
+    color: #666;
+}
+
+button {
+    padding: 15px 30px;  
+    font-size: 24px;  
+}
+
+
+.locker-input {
+    width: 300px;  
+    padding: 12px;  
+    border-radius: 0.27vh;  
+    margin: 0;
+    font-size: 24px;  
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 0.135vh solid rgba(0, 0, 0, 0);  
+    display: flex;
+    position: fixed;
+    top: 133px;  
+    right: 900px;  
+}
+
+.locker-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 19.5px;  
+}
+
+.locker-input:focus {
+    border: 0.135vh solid white;  
+    background-color: rgba(0, 0, 0, 0.6);
+    outline: none;
+    color: white;
+}
+
+
+.frame::-webkit-scrollbar {
+    width: 12px; 
+}
+
+.frame::-webkit-scrollbar-track {
+    background: #00000040; 
+    border-radius: 10px; 
+}
+
+.frame::-webkit-scrollbar-thumb {
+    background: #00000040; 
+    border-radius: 10px; 
+}
+
+.frame::-webkit-scrollbar-thumb:hover {
+    background: #00000086; 
+}
+
+/* PARTIE GESTION */
+.gestion-container {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px; /* Augmenté de 1.5 fois */
+    padding: 45px; /* Augmenté de 1.5 fois */
+    position: relative;
+    background-color: #0000004f;
+    border-radius: 7.5px; /* Augmenté de 1.5 fois */
+}
+
+.gestion-container .div {
+    display: flex;
+    flex-direction: column;
+    width: 465px; /* Augmenté de 1.5 fois */
+    align-items: flex-start;
+    gap: 30px; /* Augmenté de 1.5 fois */
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.gestion-container .div-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7.5px; /* Augmenté de 1.5 fois */
+    position: relative;
+    align-items: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    box-shadow: 0px 6px 6px #00000040; /* Augmenté de 1.5 fois */
+}
+
+.gestion-container .text-wrapper {
+    position: relative;
+    align-self: stretch;
+    margin-top: -1.5px; /* Augmenté de 1.5 fois */
+    font-family: "Inter-Bold", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 18px; /* Augmenté de 1.5 fois */
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.gestion-container .rectangle {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 37.5px; /* Augmenté de 1.5 fois */
+    background-color: #1a1919ed;
+    border-radius: 4.5px; /* Augmenté de 1.5 fois */
+    border: 1.5px solid; /* Augmenté de 1.5 fois */
+    border-color: #3d3c3c;
+    color: #ffffff; /* Ajouté pour changer la couleur du texte en blanc */
+}
+
+.gestion-container .div-3 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7.5px; /* Augmenté de 1.5 fois */
+    position: relative;
+    align-items: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    box-shadow: 0px 6px 6px #00000040; /* Augmenté de 1.5 fois */
+}
+
+.gestion-container .div-4 {
+    display: flex;
+    align-items: center;
+    gap: 60px; /* Augmenté de 1.5 fois */
+    position: relative;
+    align-items: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+.gestion-container .frame-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 225px; /* Augmenté de 1.5 fois */
+    height: 45px; /* Augmenté de 1.5 fois */
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Augmenté de 1.5 fois */
+    padding: 7.5px 15px; /* Augmenté de 1.5 fois */
+    position: relative;
+    background-color: #07ca69;
+    border-radius: 4.5px; /* Augmenté de 1.5 fois */
+    box-shadow: 0px 6px 6px #00000040; /* Augmenté de 1.5 fois */
+    cursor: pointer;
+}
+
+.gestion-container .div-5 {
+    display: inline-flex;
+    align-items: center;
+    gap: 7.5px; /* Augmenté de 1.5 fois */
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.gestion-container .done {
+    position: relative;
+    width: 22.5px; /* Augmenté de 1.5 fois */
+    height: 22.5px; /* Augmenté de 1.5 fois */
+}
+
+.gestion-container .text-wrapper-2 {
+    position: relative;
+    width: fit-content;
+    margin-top: -1.5px; /* Augmenté de 1.5 fois */
+    font-family: "Inter-Bold", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 18px; /* Augmenté de 1.5 fois */
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.gestion-container .div-wrapper {
+    display: flex;
+    width: 180px; /* Augmenté de 1.5 fois */
+    height: 45px; /* Augmenté de 1.5 fois */
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Augmenté de 1.5 fois */
+    padding: 10.5px 7.5px; /* Augmenté de 1.5 fois */
+    position: relative;
+    background-color: #ff6b05;
+    border-radius: 4.5px; /* Augmenté de 1.5 fois */
+    box-shadow: 0px 6px 6px #00000040; /* Augmenté de 1.5 fois */
+}
+
+.gestion-container .text-wrapper-3 {
+    position: relative;
+    width: fit-content;
+    margin-top: -1.5px; /* Augmenté de 1.5 fois */
+    font-family: "Inter-Bold", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 18px; /* Augmenté de 1.5 fois */
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.hidden {
+    display: none;
+  }
+  
+  .keypad-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8); /* Couleur noire avec opacité */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Ombre plus sombre */
+    color: white; /* Couleur du texte en blanc */
+  }
+  
+  .keypad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .keypad input {
+    width: 100px;
+    text-align: center;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.1); /* Fond blanc avec opacité */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure blanche avec opacité */
+    color: white; /* Couleur du texte en blanc */
+  }
+  
+  .keypad-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    justify-items: center; /* Centrer les boutons horizontalement */
+    align-items: center; /* Centrer les boutons verticalement */
+  }
+  
+  .keypad-buttons button {
+    width: 60px; /* Augmenter la taille des boutons pour les rendre plus visibles */
+    height: 60px; /* Augmenter la taille des boutons pour les rendre plus visibles */
+    font-size: 24px; /* Augmenter la taille de la police pour les rendre plus visibles */
+    background: rgba(255, 255, 255, 0.1); /* Fond blanc avec opacité */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure blanche avec opacité */
+    color: white; /* Couleur du texte en blanc */
+    text-align: center; /* Centrer le texte horizontalement */
+    line-height: 60px; /* Centrer le texte verticalement */
+    cursor: pointer;
+    transition: background 0.3s, border 0.3s; /* Transition pour les effets de survol */
+  }
+  
+  .keypad-buttons button:hover {
+    background: rgba(255, 255, 255, 0.2); /* Fond blanc avec opacité plus élevée */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Bordure blanche avec opacité plus élevée */
+  }

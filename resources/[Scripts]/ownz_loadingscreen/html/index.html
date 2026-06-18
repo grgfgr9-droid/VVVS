@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Loading Screen Ownz</title>
+</head>
+<body>
+<!-- BACKGROUND VIDEO -->
+<div id="overlay">
+    <div class="fullscreen-bg">
+        <video loop muted autoplay poster="img/videoframe.jpg" class="fullscreen-bg__video">
+            <source src="assets/v1.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="background-music" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+    <source src="assets/music.ogg" type="audio/ogg">
+    Votre navigateur ne supporte pas l'audio HTML5.
+</audio>
+
+<!-- TEXTE CONTROLES -->
+<div id="music-info">
+    Appuyez sur <b>ESPACE</b> pour couper la musique
+</div>
+<!-- PROGRESS BAR -->
+<div class="progressContainer">
+    <div class="progressBar"></div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

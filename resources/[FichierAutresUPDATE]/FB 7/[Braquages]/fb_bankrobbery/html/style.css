@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Dancing+Script:wght@700&display=swap');
+
+body {
+    background-color: transparent;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier Prime', monospace;
+    overflow: hidden;
+}
+
+.paper {
+    background-color: #fcfcfc;
+    width: 600px;
+    height: 800px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+    transform: rotate(-1deg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Second paper effect */
+.paper::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: -5px;
+    bottom: -5px;
+    background-color: #fcfcfc;
+    z-index: -1;
+    transform: rotate(2deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #222;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    text-transform: capitalize;
+}
+
+.separator {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+.code-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: auto;
+}
+
+.code-item {
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+}
+
+.code-value {
+    background-color: #1a1a1a;
+    color: #4ade80; /* Green text */
+    padding: 2px 6px;
+    border-radius: 2px;
+}
+
+.footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.signature-section {
+    align-self: flex-start;
+    margin-bottom: 40px;
+    margin-left: 50px;
+    text-align: center;
+}
+
+.signature-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.signature-line {
+    width: 150px;
+    height: 1px;
+    background-color: #333;
+}
+
+.signature-label {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    font-family: 'Courier Prime', monospace;
+}
+
+.close-btn {
+    background-color: #5f6e7c;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #4a5763;
+}

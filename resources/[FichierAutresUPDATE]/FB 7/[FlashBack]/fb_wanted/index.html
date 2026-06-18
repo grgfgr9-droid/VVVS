@@ -1,0 +1,136 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanted System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="wanted" id="wantedInterface">
+        <div class="left__side">
+            <div class="server__logo">
+                <img src="logo.png" alt="Logo">
+            </div>
+            
+            <div class="sidebar__container">
+                <div class="topButtons">
+                    <button class="customBtn">
+                        <i class="fa-solid fa-book" style="color: #f2f2f2;"></i>
+                        <span>Création</span>
+                    </button>
+                </div>
+                
+                <div class="bottomButtons">
+                    <button id="validateBtn">
+                        <i class="fas fa-check"></i>
+                        <span>Valider</span>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="right__side" id="rightPanel">
+            
+            <div class="input-field">
+                <label>Modifiez le nom du poste</label>
+                <input type="text" id="postNameInput" placeholder="">
+            </div>
+            
+            <div class="input-field">
+                <label>Modifiez la raison</label>
+                <input type="text" id="reasonInput" placeholder="">
+            </div>
+            
+            <div class="input-field">
+                <label>Modifiez la photo</label>
+                <input type="text" id="photoInput" placeholder="">
+            </div>
+            
+            <div class="input-field">
+                <label>Modifiez la description</label>
+                <input type="text" id="descriptionInput" placeholder="">
+            </div>
+            
+            <div class="slider">
+                <label class="slider-title">Modifiez la hauteur</label>
+                <div class="slider-label">
+                    <label>300</label>
+                    <label id="heightCurrentValue">400</label>
+                    <label id="heightMaxValue">600</label>
+                </div>
+                <div class="slider-main">
+                    <div class="label-arrow" id="decrementHeight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 18L9 12L15 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <input type="range" class="slider-input" id="heightSlider" min="300" max="600" value="400">
+                    <div class="label-arrow" id="incrementHeight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider">
+                <label class="slider-title">Modifiez la largeur</label>
+                <div class="slider-label">
+                    <label>200</label>
+                    <label id="widthCurrentValue">300</label>
+                    <label id="widthMaxValue">500</label>
+                </div>
+                <div class="slider-main">
+                    <div class="label-arrow" id="decrementWidth">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 18L9 12L15 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <input type="range" class="slider-input" id="widthSlider" min="200" max="500" value="300">
+                    <div class="label-arrow" id="incrementWidth">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checkbox-logo">
+                <label>Afficher le badge police</label>
+                <input type="checkbox" id="policeBadgeCheckbox">
+            </div>
+        </div>
+
+        <div class="right__panel" id="wantedPanel">
+            <div class="wanted-header">
+                <div class="post-name">
+                    <img src="badge.png" id="policeBadge">
+                    <span id="postNameDisplay">Nom du poste</span>
+                </div>
+                <div class="wanted-title">WANTED</div>
+                <div class="line"></div>
+                <div class="search-reason" id="reasonDisplay">RAISON DE LA RECHERCHE</div>
+                <div class="line"></div>
+            </div>
+            
+            <div class="wanted-content">
+                <div class="image-container">
+                    <div class="image-placeholder" id="imageContainer">
+                        <img src="default.png" id="questionMark">
+                    </div>
+                </div>
+                <div class="description-container">
+                    <div class="description-text" id="descriptionDisplay">
+                       voici la description
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

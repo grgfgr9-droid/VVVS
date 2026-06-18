@@ -1,0 +1,27 @@
+[
+    {
+        "Name": "1",
+        "Personnel": false,
+        "Job": {
+            "JobName": "police",
+            "JobRequis": true
+        },
+        "Poid": 10000,
+        "Slots": 50,
+        "MarkerColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255
+        },
+        "Coords": {
+            "x": 1862.1461181640626,
+            "y": 2582.122314453125,
+            "z": 45.67206192016601
+        },
+        "Label": "Coffre Police",
+        "Item": {
+            "ItemRequis": false,
+            "ItemName": ""
+        }
+    }
+]

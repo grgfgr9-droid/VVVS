@@ -1,0 +1,54 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        #voiceIcon {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            display: none;
+        }
+
+        #radioIcon {
+            position: absolute;
+            bottom: 70px; 
+            right: 10px;
+            width: 50px;
+            height: 90px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <img id="voiceIcon" src="voice.png">
+    <img id="radioIcon" src="radio.png">
+    
+    <script>
+        window.addEventListener('message', function(event) {
+            if (event.data.showVoice !== undefined) {
+                if (event.data.showVoice) {
+                    document.getElementById('voiceIcon').style.display = 'block';
+                } else {
+                    document.getElementById('voiceIcon').style.display = 'none';
+                }
+            }
+            
+            if (event.data.showRadio !== undefined) {
+                if (event.data.showRadio) {
+                    document.getElementById('radioIcon').style.display = 'block';
+                } else {
+                    document.getElementById('radioIcon').style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

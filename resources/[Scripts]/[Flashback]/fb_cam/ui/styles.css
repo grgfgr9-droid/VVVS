@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    user-select: none;
+    display: none;
+    justify-content: center; 
+    align-items: center;
+}
+
+.jsp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10vh;
+}
+
+.viewer-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2%;
+    width: 73vw;
+    height: 75vh;
+    border-radius: .3rem;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.image-viewer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.image-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.image-display {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.navigation {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.nav-left {
+    left: -3vw;
+    transform: translateY(-50%) scale(-1);
+}
+
+.nav-left:hover {
+    background: rgba(3, 0, 138, 0.5); 
+}
+
+.nav-right {
+    right: -3vw;
+} 
+
+.nav-right:hover {
+    background: rgba(3, 0, 138, 0.5); 
+}
+
+.image-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    z-index: 10;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border-radius: .3rem;
+    width: 18vw;
+    height: 7vh;
+    margin-top: .5vh;
+    margin-left: 27.5vw;
+    background-color: #00000080;
+}
+
+.control-btn {
+    background: #014f2580;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: .8rem;
+    width: 7vw;
+    height: 4vh;
+    transition: background 0.3s ease;
+}
+
+.control-btn:hover {
+    background: #014f2599;
+}
+
+.control-btn.delete {
+    background: #b00a0c80;
+}
+
+.control-btn.delete:hover {
+    background: #b00a0c99;
+}  
+
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+}
+
+.no-images {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #bdc3c7;
+    text-align: center;
+}
+
+.no-images .camera-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    display: block;
+    opacity: 0.6;
+    fill: currentColor;
+}
+
+.icon {
+    width: 18px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.icon-nav {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.prompt {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2vh;
+    padding-bottom: 10vh;
+    padding-top: 3vh;
+    font-size: 1.1rem;
+    border-radius: .2rem;
+    text-align: center;
+    color: #fff;
+    background-color: #00000090;
+    z-index: 1000;
+    min-width: 300px; 
+}
+
+.prompt-oui {
+    position: absolute;
+    bottom: 2vh;
+    left: 8%;
+    width: 6vw;
+    height: 3.5vh;
+    border-radius: .2rem;
+    border: none;
+    font-size: .8rem;
+    color: #fff;
+    background-color: #014f2580;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.prompt-oui:hover {
+    background-color: #014f2599;
+}
+
+.prompt-non {
+    position: absolute;
+    bottom: 2vh;
+    right: 8%;
+    width: 6vw;
+    height: 3.5vh;
+    border-radius: .2rem;
+    border: none;
+    font-size: .8rem;
+    color: #fff;
+    background: #b00a0c80;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.prompt-non:hover {
+    background: #b00a0c99;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}

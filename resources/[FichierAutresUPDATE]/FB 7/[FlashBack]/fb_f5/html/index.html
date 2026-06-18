@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigateur d'Objets GTA V</title>
+    <script src="script.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: transparent; /* Transparent background to see the game */
+            color: #333;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Tablet Device Container */
+        .tablet-device {
+            width: 1024px; /* Tablet width */
+            height: 768px; /* Tablet height */
+            background: #1a1a1a; /* Bezel color */
+            border-radius: 36px;
+            padding: 24px; /* Bezel thickness */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(150%); /* Start off-screen */
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
+
+        /* Tablet Screen (Inner Content) */
+        .tablet-screen {
+            width: 100%;
+            height: 100%;
+            background: #f0f2f5;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header Bar inside the Tablet */
+        .header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            position: relative;
+            background: #fff;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4b6cb7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Camera/Home Button decorations */
+        .tablet-camera {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .tablet-home {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tablet-device">
+        <!-- Cosmetic Elements -->
+        <div class="tablet-camera"></div>
+        
+        <div class="tablet-screen">
+            <div class="header">
+                <h1>🔍 Objets GTA V</h1>
+                <button class="close-btn" onclick="sendCloseEvent()" title="Fermer">✕</button>
+            </div>
+            
+            <div class="content-area">
+                <div class="loading-overlay" id="loading">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Chargement de la liste d'objets...</p>
+                </div>
+                <iframe 
+                    id="objectsFrame" 
+                    src="https://gtahash.ru/" 
+                    onload="hideLoading()"
+                    onerror="showError()">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Cosmetic Elements -->
+        <div class="tablet-home"></div>
+    </div>
+
+    <script>
+        function hideLoading() {
+            const loader = document.getElementById('loading');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 300);
+        }
+
+        function showError() {
+            document.getElementById('loading').innerHTML = `
+                <div style="color: #e74c3c; text-align: center;">
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">😕</h3>
+                    <p>Impossible de charger le site.</p>
+                </div>
+            `;
+        }
+
+        function sendCloseEvent() {
+            document.body.style.display = 'none'; // Hide immediately
+            fetch(`https://${GetParentResourceName()}/closeObjectsBrowser`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({})
+            });
+        }
+
+        // Listen for NUI messages
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'openURL' || event.data.type === 'openObjectsBrowser') {
+                document.body.style.display = 'flex'; // Use flex to center
+                const frame = document.getElementById('objectsFrame');
+                
+                // Reset loading state
+                document.getElementById('loading').style.display = 'flex';
+                document.getElementById('loading').style.opacity = '1';
+
+                if (event.data.url) {
+                    // Only reload if URL changed or frame is empty
+                    if (frame.src !== event.data.url) {
+                        frame.src = event.data.url;
+                    } else {
+                        // If same URL, just hide loading immediately (or after short delay)
+                        // But since we just opened it, maybe it's already loaded.
+                        // We can reload it to be safe or just show it.
+                        // Let's reload to ensure fresh state
+                        frame.src = event.data.url;
+                    }
+                }
+            } else if (event.data.type === 'closeObjectsBrowser') {
+                document.body.style.display = 'none';
+                // Reset animation by clearing and re-adding class if needed, 
+                // but display:none resets it effectively for next display:flex
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                sendCloseEvent();
+            }
+        });
+    </script>
+</body>
+</html>

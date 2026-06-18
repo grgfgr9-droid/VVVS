@@ -1,0 +1,105 @@
+.button {
+    font-family: 'Poppins', sans-serif;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 17px;
+    width: 100%;
+    height: 40px;
+
+    border-radius: 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+
+.gta-color-red { color: rgb(222, 58, 58); }
+.gta-color-green { color: rgba(114, 204, 114, 255); }
+.gta-color-blue { color: rgba(93, 182, 229, 255); }
+.gta-color-yellow { color: rgba(240, 200, 80, 255); }
+.gta-color-purple { color: rgb(172, 78, 188); }
+.gta-color-grey { color: rgb(168, 168, 168); }
+.gta-color-realgrey { color: rgb(156, 156, 156); }
+.gta-color-darkgrey { color: rgb(100, 100, 100); }
+.gta-color-black { color: rgb(0, 0, 0); }
+.gta-color-orange { color: rgb(240, 160, 0); }
+.gta-color-pink { color: rgb(255, 105, 180); }
+.gta-color-white { color: rgb(255, 255, 255); }
+.gta-font-bold { font-weight: bold; }
+.gta-color-newline { display: block; }
+
+.button.disabled .gta-color-red,
+.button.disabled .gta-color-green,
+.button.disabled .gta-color-blue,
+.button.disabled .gta-color-yellow,
+.button.disabled .gta-color-purple,
+.button.disabled .gta-color-orange,
+.button.disabled .gta-color-pink {
+    opacity: 1.0;
+}
+
+.button h1 {
+
+    font-family: 'Poppins', sans-serif;
+    font-weight: normal;
+    font-size: 0.8em;
+    color: white;
+
+    margin: 5px 9px;
+    padding: 0;
+    z-index: 999;
+
+}
+
+.item-selected {
+    background-color: rgba(116, 7, 7, 0);
+}
+
+.button.disabled h1 {
+    color: rgb(151, 151, 151) !important;
+}
+
+.button.disabled .right-label {
+    opacity: 0.5; 
+}
+
+.button.disabled .right-label svg {
+    fill: rgba(255, 255, 255, 0.75) !important;
+}
+
+.button.disabled .right-label svg path {
+    fill: rgba(255, 255, 255, 0.75) !important;
+}
+
+.button.disabled .lock-icon {
+    display: block;
+}
+
+.lock-icon {
+    display: none;
+    position: absolute;
+    right: 10px;
+    fill: pink;
+    width: 16px;
+    height: 16px;
+}
+
+.item-selected h1 {
+    color: #ffffff;
+}
+
+.right-label {
+    font-size: 0.75em;
+    color: white;
+    margin: 5px 9px;
+    padding: 0;
+    margin-left: 10px;
+    font-style: normal;
+    font-weight: normal;
+    font-family: 'Poppins', sans-serif;
+}
+
+.item-selected .right-label {
+    color: #ffffff;
+}

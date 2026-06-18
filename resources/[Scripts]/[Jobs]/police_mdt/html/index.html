@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>LSPD MDT</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </head>
+    <body>
+        <div id="mdt-container" style="display: none;">
+            <div id="screen-content">
+                <!-- Login Page -->
+                <div id="login-page">
+                    <div class="login-box">
+                        <img src="assets/logo.png" alt="LSPD Logo" class="logo">
+                        <h2>IDENTIFIANT DE CONNEXION</h2>
+                        <input type="text" id="username" placeholder="Identifiant">
+                        <input type="password" id="password" placeholder="Mot de passe">
+                        <button onclick="login()">CONNEXION</button>
+                        <p id="login-error" class="error-msg"></p>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <div id="dashboard-page" style="display: none;">
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-header">
+                            <img src="assets/logo.png" alt="Logo">
+                        </div>
+                        <!-- Old profile removed -->
+                        <nav>
+                            <button onclick="toggleSubmenu('general-submenu')"><i class="fas fa-layer-group"></i> Général <i class="fas fa-chevron-down" style="float: right; margin-top: 4px;"></i></button>
+                            <div id="general-submenu" style="display: none; background: rgba(0,0,0,0.2);">
+                                <button onclick="showPage('home')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Accueil</button>
+                                <button onclick="showPage('search-person')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Citoyens</button>
+                                <button onclick="showPage('police-force')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Effectif</button>
+                            </div>
+                        <button onclick="showPage('search-plate')"><i class="fas fa-car"></i> Vehicules</button>
+                <button onclick="toggleSubmenu('rapports-submenu')"><i class="fas fa-file-alt"></i> Rapports <i class="fas fa-chevron-down" style="float: right; margin-top: 4px;"></i></button>
+                <div id="rapports-submenu" style="display: none; background: rgba(0,0,0,0.2);">
+                    <button onclick="showPage('reports-operation')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Rapports d'opération</button>
+                    <button onclick="showPage('reports-incident')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Rapports d'incident</button>
+                    <button onclick="showPage('reports')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Tous les rapports</button>
+                </div>
+                <button onclick="showPage('warrants')"><i class="fas fa-gavel"></i> Mandats</button>
+                
+                <button onclick="toggleSubmenu('registres-submenu')"><i class="fas fa-book"></i> Registres <i class="fas fa-chevron-down" style="float: right; margin-top: 4px;"></i></button>
+                <div id="registres-submenu" style="display: none; background: rgba(0,0,0,0.2);">
+                    <button onclick="showPage('registre-armes')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Registre des armes</button>
+                    <button onclick="showPage('registre-delits')" style="padding-left: 30px; font-size: 0.9em; width: 100%; text-align: left;">Registre des délits</button>
+                </div>
+
+            </nav>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Deconnexion</button>
+                </div>
+
+                <div class="main-content">
+                    
+                    <!-- Home Section -->
+                    <div id="home-section" class="page-section">
+                        <!-- Top Right Profile Header (Absolute Positioned) -->
+                        <div class="header-profile">
+                            <div class="profile-text">
+                                <span id="header-officer-name">Agent</span>
+                                <span id="header-officer-rank">Grade</span>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+
+                        <h1>Tableau de Bord</h1>
+                        
+                        <!-- Officer Profile Card -->
+                        <div class="officer-profile-card" style="background: #3b4252; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #4c566a; padding-bottom: 10px; margin-bottom: 15px;">
+                                <h2 style="margin: 0; font-size: 1.2em; color: #eceff4;"><i class="fas fa-id-card"></i> Informations de l'Agent</h2>
+                                <button onclick="openOfficerProfileModal()" class="action-btn" style="padding: 5px 15px; font-size: 0.9em;">Modifier Profil</button>
+                            </div>
+                            <div class="profile-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Matricule</label>
+                                    <p id="home-matricule" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Nom</label>
+                                    <p id="home-lastname" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Prenom</label>
+                                    <p id="home-firstname" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Date de naissance</label>
+                                    <p id="home-dob" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Telephone</label>
+                                    <p id="home-phone" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                                <div>
+                                    <label style="color: #81a1c1; font-size: 0.85em; display: block; margin-bottom: 5px;">Email</label>
+                                    <p id="home-email" style="font-weight: bold; margin: 0; color: #eceff4;">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions-grid">
+                            <div class="quick-action-card" onclick="openNewReportModal('arrest')">
+                                <i class="fas fa-file-contract"></i>
+                                <span>Nouveau Rapport</span>
+                            </div>
+                            <div class="quick-action-card" onclick="showPage('search-person')">
+                                <i class="fas fa-search"></i>
+                                <span>Recherche Citoyen</span>
+                            </div>
+                            <div class="quick-action-card" onclick="showPage('search-plate')">
+                                <i class="fas fa-car"></i>
+                                <span>Recherche Plaque</span>
+                            </div>
+                            <div class="quick-action-card" onclick="openNewReportModal('plainte')">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>Nouvelle Plainte</span>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <h3 style="margin: 0;">Bloc Note Personnel</h3>
+                                    <button onclick="saveOfficerNote()" style="width: auto; padding: 5px 10px; font-size: 0.8em; margin: 0;">Sauvegarder</button>
+                                </div>
+                                <textarea id="officer-personal-note" placeholder="Vos notes personnelles..." style="width: 100%; height: 200px; background: #3b4252; border: 1px solid #4c566a; color: #eceff4; padding: 10px; border-radius: 4px; resize: none; box-sizing: border-box;"></textarea>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Avis de Recherche Actifs</h3>
+                                <div id="dispatch-bolos-list" style="margin-bottom: 15px;"></div>
+                                <div id="active-warrants-list">Chargement...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Person Section -->
+                    <div id="search-person-section" class="page-section" style="display: none;">
+                        <h1>Recherche Citoyen</h1>
+                        <div class="search-bar">
+                            <input type="text" id="search-person-input" placeholder="Nom ou Prenom...">
+                            <button onclick="searchPerson()"><i class="fas fa-search"></i> Rechercher</button>
+                        </div>
+                        <button class="action-btn" style="margin-top: 10px;" onclick="showPage('register-citizen')"><i class="fas fa-user-plus"></i> Recenser Citoyen</button>
+                        <div id="person-results"></div>
+                    </div>
+
+                    <!-- Register Citizen Section -->
+                    <div id="register-citizen-section" class="page-section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h1>Recensement Citoyen</h1>
+                            <button class="action-btn" onclick="showPage('search-person')">Retour</button>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; height: 700px;">
+                            <!-- Left: Search & List -->
+                            <div style="flex: 1; background: #2e3440; padding: 20px; border-radius: 8px; display: flex; flex-direction: column;">
+                                <h3>1. Rechercher un individu</h3>
+                                <p style="color: #d8dee9; font-size: 0.9em; margin-bottom: 15px;">Recherchez une personne non recensee presente en ville.</p>
+                                <div class="search-bar" style="margin-bottom: 15px;">
+                                    <input type="text" id="register-search-input" placeholder="Nom ou Prenom..." style="width: 100%;">
+                                    <button onclick="searchUnregistered()" style="width: auto;"><i class="fas fa-search"></i></button>
+                                </div>
+                                <div id="register-results" style="flex: 1; overflow-y: auto; padding-right: 5px;">
+                                    <!-- Results populated here -->
+                                    <p style="text-align: center; color: #666;">Les resultats s'afficheront ici.</p>
+                                </div>
+                            </div>
+
+                            <!-- Right: Form -->
+                            <div style="flex: 1; background: #2e3440; padding: 20px; border-radius: 8px; display: flex; flex-direction: column;">
+                                <h3>2. Creation de la Fiche</h3>
+                                <div id="register-form-container" style="display: none; flex-direction: column; height: 100%;">
+                                    <input type="hidden" id="reg-identifier">
+                                    
+                                    <div class="register-photo-section">
+                                        <div class="photo-container">
+                                            <img id="reg-preview-img" src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png">
+                                        </div>
+                                        <div class="photo-input-wrapper">
+                                             <i class="fas fa-link"></i>
+                                             <input type="text" id="reg-photo-url" placeholder="URL de la photo (JPG/PNG)" oninput="updateRegPreview(this.value)">
+                                        </div>
+                                    </div>
+
+                                    <div class="register-form-grid">
+                                        <div class="form-group">
+                                            <label><i class="fas fa-user"></i> Prenom</label>
+                                            <input type="text" id="reg-firstname" class="mdt-input" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><i class="fas fa-user"></i> Nom</label>
+                                            <input type="text" id="reg-lastname" class="mdt-input" readonly>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label><i class="fas fa-birthday-cake"></i> Date de Naissance</label>
+                                            <input type="text" id="reg-dob" class="mdt-input" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label><i class="fas fa-venus-mars"></i> Sexe</label>
+                                            <input type="text" id="reg-sex" class="mdt-input" readonly>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label><i class="fas fa-phone"></i> Telephone</label>
+                                            <input type="text" id="reg-phone" class="mdt-input">
+                                        </div>
+                                        <div class="form-group">
+                                             <label><i class="fas fa-ruler-vertical"></i> Taille (cm)</label>
+                                             <input type="text" id="reg-height" class="mdt-input">
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label><i class="fas fa-briefcase"></i> Activite Professionnelle</label>
+                                            <input type="text" id="reg-job" class="mdt-input">
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label><i class="fas fa-id-card"></i> Permis</label>
+                                            <input type="text" id="reg-licenses" class="mdt-input" placeholder="Ex: Permis B, Permis Moto...">
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: auto;">
+                                        <button onclick="submitFullRegistration()" class="submit-btn"><i class="fas fa-check"></i> VALIDER LE RECENSEMENT</button>
+                                    </div>
+                                </div>
+                                <div id="register-form-placeholder" style="flex: 1; display: flex; align-items: center; justify-content: center; color: #666;">
+                                    <p>Selectionnez une personne dans la liste pour remplir la fiche.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Plate Section -->
+                    <div id="search-plate-section" class="page-section" style="display: none;">
+                        <h1>Recherche Plaque</h1>
+                        <div class="search-bar">
+                            <input type="text" id="search-plate-input" placeholder="Ex: AAA 111...">
+                            <button onclick="searchPlate()"><i class="fas fa-search"></i> Rechercher</button>
+                        </div>
+                        <div id="plate-results"></div>
+                    </div>
+
+                    <!-- Reports Section -->
+                    <div id="reports-section" class="page-section" style="display: none;">
+                        <h1 id="reports-page-title">Rapports & Plaintes</h1>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div id="report-actions-container" style="display: flex; gap: 10px;">
+                                <button class="action-btn" onclick="openNewReportModal('arrest')" style="margin: 0;">+ Nouveau Rapport</button>
+                                <button class="action-btn" onclick="openNewReportModal('plainte')" style="margin: 0;">+ Créer Plainte</button>
+                                <button class="action-btn" onclick="openNewReportModal('deposition')" style="margin: 0;">+ Créer Déposition</button>
+                            </div>
+                            <div class="search-bar" style="margin: 0; width: 300px;">
+                                <input type="text" id="report-search-input" placeholder="Rechercher un rapport..." onkeyup="filterReports()" style="width: 100%;">
+                            </div>
+                        </div>
+                        <div id="reports-list-full"></div>
+                    </div>
+
+                    <!-- Warrants Section -->
+                    <div id="warrants-section" class="page-section" style="display: none;">
+                        <h1>Mandats de Recherche</h1>
+                        <button class="action-btn" onclick="openNewWarrantModal()">+ Creer Mandat</button>
+                        <div id="warrants-list-full"></div>
+                    </div>
+
+                    <!-- Citizen Profile Section (Hidden by default) -->
+                    <div id="citizen-profile-section" class="page-section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h1 id="profile-name" style="margin: 0; font-size: 2em; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">Nom Prenom</h1>
+                            <button class="action-btn" onclick="showPage('search-person')" style="padding: 10px 20px; font-size: 1em;"><i class="fas fa-arrow-left"></i> Retour</button>
+                        </div>
+                        <div id="profile-details" class="profile-container">
+                            <!-- JS populated -->
+                        </div>
+                    </div>
+
+                    <!-- Police Force Section -->
+                    <div id="police-force-section" class="page-section" style="display: none;">
+                        <h1>Effectif de Police</h1>
+                        <div class="results-container">
+                            <table style="width: 100%; border-collapse: collapse; color: #eceff4;">
+                                <thead>
+                                    <tr style="background: #3b4252; text-align: left;">
+                                        <th style="padding: 10px;">Matricule</th>
+                                        <th style="padding: 10px;">Grade</th>
+                                        <th style="padding: 10px;">Nom</th>
+                                        <th style="padding: 10px;">Prenom</th>
+                                        <th style="padding: 10px;">Telephone</th>
+                                        <th style="padding: 10px;">Email</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="police-force-list">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Registre des Armes Section -->
+                    <div id="registre-armes-section" class="page-section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="margin: 0; font-size: 1.5em; color: #eceff4;">Liste des armes</h2>
+                            <button class="action-btn" onclick="openWeaponRegistrationModal()" style="background-color: #5e81ac;">Encoder une arme</button>
+                        </div>
+
+                        <!-- Filters -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: #2e3440; padding: 10px; border-radius: 4px;">
+                            <div style="display: flex; gap: 10px;">
+                                <select class="dark-input" style="width: 150px;">
+                                    <option>Toutes les origines</option>
+                                </select>
+                                <select class="dark-input" style="width: 150px;">
+                                    <option>Tous les états</option>
+                                    <option>Volée</option>
+                                    <option>Non volée</option>
+                                </select>
+                            </div>
+                            <input type="text" placeholder="Rechercher une arme..." class="dark-input" style="width: 250px;">
+                        </div>
+
+                        <!-- Table -->
+                        <div class="results-container">
+                            <table style="width: 100%; border-collapse: separate; border-spacing: 0; color: #eceff4;">
+                                <thead>
+                                    <tr style="background: #242933; color: #d8dee9; text-transform: uppercase; font-size: 0.8em; letter-spacing: 1px;">
+                                        <th style="padding: 15px; text-align: center; width: 50px;">Détails</th>
+                                        <th style="padding: 15px; text-align: center;">Date d'enregistrement</th>
+                                        <th style="padding: 15px; text-align: center;">N° de série</th>
+                                        <th style="padding: 15px; text-align: center;">Modèle</th>
+                                        <th style="padding: 15px; text-align: center;">Volée</th>
+                                        <th style="padding: 15px; text-align: center;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weapons-registry-list">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <!-- Pagination placeholder -->
+                            <div style="display: flex; justify-content: flex-end; padding: 10px; gap: 5px; color: #d8dee9; font-size: 0.9em;">
+                                <span>1</span> <span>2</span> <span>3</span> <span>4</span> <span>5</span> ... <span>112</span> <span>></span>
+                            </div>
+                        </div>
+                    </div>
+
+        <!-- Weapon Registration Modal -->
+        <div id="weapon-registration-modal" class="modal" style="display: none; align-items: center; justify-content: center;">
+            <div class="modal-content" style="width: 900px; background-color: #1a1b26; color: #a9b1d6; padding: 30px; border-radius: 8px;">
+                <span class="close-btn" onclick="closeModal('weapon-registration-modal')" style="color: #a9b1d6;">&times;</span>
+                <h2 style="border-bottom: 1px solid #2f334d; padding-bottom: 15px; margin-top: 0; color: white;">Encodage d'une arme</h2>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="color: #c0caf5; display: block; margin-bottom: 8px;">Date et heure</label>
+                    <input type="text" id="reg-weapon-date" class="dark-input" readonly style="width: 100%; background: #16161e; border: 1px solid #2f334d; color: #fff; padding: 10px; border-radius: 4px;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label style="color: #c0caf5; display: block; margin-bottom: 8px;">Origine *</label>
+                        <select id="reg-weapon-origin" class="dark-input" style="width: 100%; background: #16161e; border: 1px solid #2f334d; color: #fff; padding: 10px; border-radius: 4px;">
+                            <option value="Armes civil">Armes civil</option>
+                            <option value="Armes police">Armes police</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #c0caf5; display: block; margin-bottom: 8px;">Modèle de l'arme</label>
+                        <select id="reg-weapon-model" class="dark-input" style="width: 100%; background: #16161e; border: 1px solid #2f334d; color: #fff; padding: 10px; border-radius: 4px;">
+                            <option value="" disabled selected>Sélectionnez un modèle</option>
+                            <option value="Pistolet de Combat">Pistolet de Combat</option>
+                            <option value="Pistolet Calibre 50">Pistolet Calibre 50</option>
+                            <option value="Pistolet 9mm">Pistolet 9mm</option>
+                            <option value="Pistolet céramique">Pistolet céramique</option>
+                            <option value="Pétoire">Pétoire</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label style="color: #c0caf5; display: block; margin-bottom: 8px;">Numéro de série *</label>
+                        <input type="text" id="reg-weapon-serial" class="dark-input" style="width: 100%; background: #16161e; border: 1px solid #2f334d; color: #fff; padding: 10px; border-radius: 4px;">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #c0caf5; display: block; margin-bottom: 8px;">Motif(s)</label>
+                        <input type="text" id="reg-weapon-reason" class="dark-input" style="width: 100%; background: #16161e; border: 1px solid #2f334d; color: #fff; padding: 10px; border-radius: 4px;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                    <div class="form-group">
+                        <label style="color: #c0caf5; display: block; margin-bottom: 8px;">Citoyen lié (arme saisie)</label>
+                        <select id="reg-weapon-owner" class="dark-input" style="width: 100%; background: #16161e; border: 1px solid #2f334d; color: #fff; padding: 10px; border-radius: 4px;">
+                            <option value="" disabled selected>Sélectionner un citoyen</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; padding-top: 35px;">
+                        <input type="checkbox" id="reg-weapon-crime" style="margin-right: 10px; transform: scale(1.5); accent-color: #5e81ac;">
+                        <label for="reg-weapon-crime" style="color: #c0caf5; margin: 0; font-size: 1.1em;">Utilisé pour un délit</label>
+                    </div>
+                </div>
+
+                <div style="text-align: left;">
+                    <button class="action-btn" onclick="submitWeaponRegistration()" style="background-color: #4a5060; width: 150px; padding: 12px; font-size: 1em;">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+
+                    <!-- Registre des Délits Section -->
+                    <div id="registre-delits-section" class="page-section" style="display: none;">
+                        <h1>Calculateur de Peines & Code Pénal</h1>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <select id="penal-code-category-filter" class="dark-input" style="width: 200px;" onchange="filterPenalCode()">
+                                <option value="all">Toutes les catégories</option>
+                                <option value="traffic">Code de la route</option>
+                                <option value="criminal">Code Pénal</option>
+                            </select>
+                            <input type="text" id="penal-code-search" class="dark-input" style="width: 300px;" placeholder="Rechercher une charge..." onkeyup="filterPenalCode()">
+                        </div>
+
+                        <div class="results-container" style="height: calc(100vh - 350px); overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse; color: #eceff4;">
+                                <thead style="position: sticky; top: 0; background: #2e3440; z-index: 1;">
+                                    <tr style="background: #3b4252; text-align: left;">
+                                        <th style="padding: 10px; width: 5%;"></th>
+                                        <th style="padding: 10px; width: 25%;">NOM</th>
+                                        <th style="padding: 10px; width: 15%;">TYPE</th>
+                                        <th style="padding: 10px; width: 10%;">AMENDE</th>
+                                        <th style="padding: 10px; width: 30%;">INSTRUCTION</th>
+                                        <th style="padding: 10px; width: 15%;">PRISON (HH:MM:SS)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="penal-code-list">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Calculator Footer -->
+                        <div id="calculator-footer" style="margin-top: 20px; background: #3b4252; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 30px;">
+                                <div>
+                                    <div style="font-size: 0.8em; color: #81a1c1;">Total Amende</div>
+                                    <div style="font-size: 1.5em; font-weight: bold; color: #a3be8c;"><span id="calc-total-fine">0</span> $</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.8em; color: #81a1c1;">Total Prison</div>
+                                    <div style="font-size: 1.5em; font-weight: bold; color: #bf616a;"><span id="calc-total-jail">0</span> mois</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.8em; color: #81a1c1;">Charges sélectionnées</div>
+                                    <div style="font-size: 1.5em; font-weight: bold; color: #eceff4;"><span id="calc-total-count">0</span></div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="action-btn" onclick="copyCalculatorDetails()" style="background-color: #5e81ac;"><i class="fas fa-copy"></i> Copier Détails</button>
+                                <button class="action-btn" onclick="resetCalculator()" style="background-color: #bf616a;"><i class="fas fa-trash"></i> Réinitialiser</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Modals -->
+        <!-- Arrest Report Modal -->
+        <div id="arrest-report-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 900px; width: 90%; background: #1e2430; border: 1px solid #3b4252;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #3b4252; padding-bottom: 10px; margin-bottom: 20px;">
+                    <h2 id="arrest-modal-title" style="margin: 0; color: #eceff4;">Arrestation</h2>
+                    <span class="close-btn" onclick="closeModal('arrest-report-modal')">&times;</span>
+                </div>
+                
+                <div class="arrest-form-container">
+                    <input type="hidden" id="arrest-report-id">
+                    
+                    <!-- Tabs Navigation -->
+                    <div class="modal-tabs">
+                        <div class="modal-tab active" onclick="switchModalTab('tab-info')">Informations</div>
+                        <div class="modal-tab" onclick="switchModalTab('tab-charges')">Charges</div>
+                        <div class="modal-tab" onclick="switchModalTab('tab-report')">Rapport & Preuves</div>
+                    </div>
+
+                    <!-- Tab 1: Informations -->
+                    <div id="tab-info" class="modal-tab-content" style="display: block;">
+                        <!-- Row: Dates -->
+                        <div id="row-dates" style="display: flex; gap: 20px; margin-bottom: 15px;">
+                            <div id="group-date-dossier" class="form-group" style="flex: 1; display: none;">
+                                <label>Date et heure du dossier d'arrestation *</label>
+                                <input type="text" id="arrest-date-dossier" class="dark-input" placeholder="JJ/MM/AAAA HH:MM">
+                            </div>
+                            <div id="group-date-rights" class="form-group" style="flex: 1;">
+                                <label>Date et heure lecture des droits *</label>
+                                <input type="text" id="arrest-date" class="dark-input" placeholder="JJ/MM/AAAA HH:MM">
+                            </div>
+                            <div id="group-incident-type" class="form-group" style="flex: 1; display: none;">
+                                <label>Type d'incident *</label>
+                                <input type="text" id="operation-incident-type" class="dark-input">
+                            </div>
+                        </div>
+
+                        <!-- Row: Force (Dossier only) -->
+                        <div id="row-force" class="form-group" style="margin-bottom: 15px; display: none;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="arrest-force-used" style="width: auto; transform: scale(1.5);">
+                                <label for="arrest-force-used" style="margin: 0; color: #eceff4;">Force utilisé pour neutraliser l'individu</label>
+                            </div>
+                        </div>
+
+                        <!-- Row: Possession (Arrest Report only) -->
+                        <div id="row-possession" class="form-group" style="margin-bottom: 15px;">
+                            <label>Possession :</label>
+                            <input type="text" id="arrest-possession" class="dark-input" placeholder="Objets illégaux trouvés...">
+                        </div>
+
+                        <!-- Row: Hostages (Operation only) -->
+                        <div id="row-hostages" class="form-group" style="margin-bottom: 15px; display: none;">
+                            <label>Otages :</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="operation-hostages-input" class="dark-input" placeholder="Nom de l'otage...">
+                                <button class="action-btn small-btn" onclick="addOperationHostage()">+ Ajouter</button>
+                            </div>
+                            <div id="operation-hostages-list" class="tags-container"></div>
+                        </div>
+
+                        <!-- Row 2: Police Station | Agents (Dossier Layout) -->
+                        <div id="row-station-agents" style="display: flex; gap: 20px; margin-bottom: 15px;">
+                            <div id="group-station" class="form-group" style="flex: 1;">
+                                <label>Poste de Police :</label>
+                                <input type="text" id="arrest-station" class="dark-input" placeholder="Ex: Mission Row">
+                            </div>
+                            <div id="group-agents-dossier" class="form-group" style="flex: 1; display: none;">
+                                <!-- Placeholder for agents when in dossier mode if needed side-by-side -->
+                            </div>
+                            <!-- Operation Location & Demands -->
+                            <div id="group-operation-location" class="form-group" style="flex: 1; display: none;">
+                                <label>Lieu *</label>
+                                <input type="text" id="operation-location" class="dark-input">
+                            </div>
+                            <div id="group-operation-demands" class="form-group" style="flex: 1; display: none;">
+                                <label>Revendications</label>
+                                <input type="text" id="operation-demands" class="dark-input">
+                            </div>
+                        </div>
+
+                        <!-- Row: Operation Leads -->
+                        <div id="row-operation-leads" style="display: flex; gap: 20px; margin-bottom: 15px; display: none;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Lead négociateur</label>
+                                <select id="operation-lead-nego" class="dark-input">
+                                    <option value="">Ajoutez le lead négociateur</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Lead terrain</label>
+                                <select id="operation-lead-terrain" class="dark-input">
+                                    <option value="">Ajoutez le lead terrain</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row: Legal -->
+                        <div id="row-legal" class="form-group" style="margin-bottom: 15px;">
+                            <label>Avocat / Procureur / Juges en charge :</label>
+                            <input type="text" id="legal-name" class="dark-input" placeholder="Noms...">
+                        </div>
+
+                        <!-- Row: Involved Officer (Default location) -->
+                        <div id="row-officers" class="form-group" style="margin-bottom: 15px;">
+                            <label>Agents impliqués :</label>
+                            <div class="input-with-btn">
+                                <select id="arrest-officers-select" class="dark-input">
+                                    <option value="">Selectionnez les agents...</option>
+                                </select>
+                                <button class="action-btn small-btn" onclick="addArrestOfficer()">+ Ajouter</button>
+                            </div>
+                            <div id="arrest-officers-list" class="tags-container"></div>
+                        </div>
+
+                        <!-- Row: Plainte Specific (Raison / Contre) -->
+                        <div id="row-plainte-reason" style="display: flex; gap: 20px; margin-bottom: 15px; display: none;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Raison *</label>
+                                <input type="text" id="plainte-reason" class="dark-input">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Contre *</label>
+                                <input type="text" id="plainte-target" class="dark-input">
+                            </div>
+                        </div>
+
+                        <!-- Row: Deposition Specific (Raison) -->
+                        <div id="row-deposition-reason" class="form-group" style="margin-bottom: 15px; display: none;">
+                            <label>Raison *</label>
+                            <input type="text" id="deposition-reason" class="dark-input">
+                        </div>
+
+                        <!-- Row: Plainte Status -->
+                        <div id="row-plainte-status" class="form-group" style="margin-bottom: 15px; display: none;">
+                            <label>Status</label>
+                            <select id="plainte-status" class="dark-input">
+                                <option value="Non commencée">Non commencée</option>
+                                <option value="En cours">En cours</option>
+                                <option value="Terminée">Terminée</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Row 7: Vehicles & Weapons -->
+                        <div id="row-vehicles-weapons" style="display: flex; gap: 20px; margin-bottom: 15px;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Voiture utilis&eacute;e :</label>
+                                <div class="input-with-btn">
+                                    <input type="text" id="arrest-vehicle" class="dark-input" placeholder="Plaque ou Mod&egrave;le">
+                                    <button class="action-btn small-btn" onclick="addArrestVehicle()">+</button>
+                                </div>
+                                <div id="arrest-vehicles-list" class="tags-container"></div>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Armes utilis&eacute;e :</label>
+                                <div class="input-with-btn">
+                                    <input type="text" id="arrest-weapon" class="dark-input" placeholder="Nom de l'arme">
+                                    <button class="action-btn small-btn" onclick="addArrestWeapon()">+</button>
+                                </div>
+                                <div id="arrest-weapons-list" class="tags-container"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Charges -->
+                    <div id="tab-charges" class="modal-tab-content" style="display: none;">
+                        <!-- Row 6: Charges -->
+                        <div id="row-charges" class="form-group" style="margin-bottom: 15px;">
+                            <label>Charges :</label>
+                            <div class="input-with-btn">
+                                <select id="arrest-charges-select" onchange="addArrestCharge(this.value)" class="dark-input">
+                                    <option value="">Selectionnez les charges...</option>
+                                </select>
+                            </div>
+                            <div id="arrest-charges-list" class="tags-container" style="margin-top: 5px;"></div>
+                            
+                            <div style="margin-top: 10px;">
+                                <label>Barème : </label>
+                                <select id="arrest-fine-scale" class="dark-input" style="width: auto; display: inline-block;" onchange="updateArrestTotals()">
+                                    <option value="nominal">Nominal</option>
+                                    <option value="min">Minimum</option>
+                                    <option value="max">Maximum</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Totals Display -->
+                            <div id="arrest-totals" style="margin-top: 15px; background: #2e3440; padding: 10px; border-radius: 4px; display: flex; gap: 20px; align-items: center; border: 1px solid #4c566a;">
+                                <div style="display: flex; align-items: center;">
+                                    <span style="color: #81a1c1; font-size: 0.9em;">Total Amende:</span>
+                                    <span id="arrest-total-fine" style="color: #a3be8c; font-weight: bold; font-size: 1.1em; margin-left: 8px;">0 $</span>
+                                </div>
+                                <div style="display: flex; align-items: center;">
+                                    <span style="color: #81a1c1; font-size: 0.9em;">Total Prison:</span>
+                                    <span id="arrest-total-jail" style="color: #bf616a; font-weight: bold; font-size: 1.1em; margin-left: 8px;">0 mois</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Rapport & Preuves -->
+                    <div id="tab-report" class="modal-tab-content" style="display: none;">
+                        <!-- Row 4: Report -->
+                        <div id="row-report" class="form-group" style="margin-bottom: 15px;">
+                            <label>Rapport :</label>
+                            <div class="rich-text-editor" style="height: 200px;">
+                                <div class="toolbar">
+                                    <button onclick="execCmd('bold')" title="Gras"><b>B</b></button>
+                                    <button onclick="execCmd('italic')" title="Italique"><i>I</i></button>
+                                    <button onclick="execCmd('underline')" title="Souligne"><u>U</u></button>
+                                    <button onclick="execCmd('insertOrderedList')" title="Liste numerotee">1.</button>
+                                    <button onclick="execCmd('insertUnorderedList')" title="Liste à puces">•</button>
+                                </div>
+                                <div id="arrest-report-content" class="editor-content" contenteditable="true"></div>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Photo Evidence -->
+                        <div id="row-photos" class="form-group" style="margin-bottom: 15px;">
+                            <label>Dossier Photo :</label>
+                            <div id="arrest-photo-area" contenteditable="true" onpaste="handleArrestPhotoPaste(event)" class="photo-paste-area">
+                                Copier coller photo (CTRL + V)
+                            </div>
+                            <div id="arrest-photos-preview" class="photos-preview"></div>
+                        </div>
+
+                        <!-- Row 8: Evidence Locker -->
+                        <div id="row-evidence-locker" class="form-group" style="margin-bottom: 15px; border-top: 1px solid #3b4252; padding-top: 15px; display: none;">
+                            <label style="color: #88c0d0; font-size: 1.1em; margin-bottom: 10px; display: block;">Casier à Preuves (Evidence Locker)</label>
+                            <div id="evidence-locker-message" style="color: #bf616a; margin-bottom: 10px; display: none;">Veuillez sauvegarder le rapport pour accéder au casier à preuves.</div>
+                            <div id="evidence-locker-container" style="display: none;">
+                                <div id="evidence-locker-content" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                                    <!-- Populated by JS -->
+                                </div>
+                                <div id="evidence-upload-form" style="background: #2e3440; padding: 15px; border-radius: 4px; border: 1px solid #3b4252;">
+                                    <h4 style="margin: 0 0 10px 0; color: #eceff4;">Ajouter une preuve</h4>
+                                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                        <input type="text" id="evidence-url" class="dark-input" placeholder="URL de la preuve (Image/Document)" style="flex: 2;">
+                                        <select id="evidence-type" class="dark-input" style="flex: 1;">
+                                            <option value="photo">Photo</option>
+                                            <option value="document">Document</option>
+                                            <option value="video">Vidéo</option>
+                                            <option value="other">Autre</option>
+                                        </select>
+                                    </div>
+                                    <input type="text" id="evidence-desc" class="dark-input" placeholder="Description" style="margin-bottom: 10px; width: 100%;">
+                                    <button class="action-btn small-btn" onclick="addEvidenceToLocker()" style="width: 100%; background-color: #5e81ac;">Ajouter au casier</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 20px;">
+                        <button class="action-btn" onclick="submitArrestReport()" style="background-color: #5e81ac; width: auto; padding: 10px 20px;">Ajouter le dossier d'arrestation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="warrant-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('warrant-modal')">&times;</span>
+                <h2>Nouveau Mandat</h2>
+                <input type="text" id="warrant-target" placeholder="Nom de la cible">
+                <textarea id="warrant-reason" placeholder="Motif du mandat..." rows="5"></textarea>
+                <button onclick="submitWarrant()">Enregistrer</button>
+            </div>
+        </div>
+
+        <!-- Criminal Record View Modal -->
+        <div id="criminal-record-modal" class="modal" style="display: none; align-items: flex-start; padding-top: 50px; overflow-y: auto;">
+            <!-- Paper Document Wrapper -->
+            <div class="modal-content" style="width: 800px; max-width: 90%; background: white; color: #333; padding: 50px; border-radius: 2px; box-shadow: 0 0 20px rgba(0,0,0,0.5); position: relative; font-family: 'Arial', sans-serif;">
+                
+                <span class="close-btn" onclick="closeModal('criminal-record-modal')" style="color: #333; font-size: 30px; position: absolute; top: 15px; right: 20px;">&times;</span>
+
+                <!-- Header -->
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ccc; padding-bottom: 20px; margin-bottom: 30px;">
+                    <img src="assets/logo.png" alt="LSPD" style="height: 100px;">
+                    <div style="text-align: right; color: #555;">
+                        <h2 style="margin: 0; color: #333; font-size: 1.4em; font-weight: normal;">San Andreas Police Department</h2>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9em; color: #666;">Los Santos, San Andreas</p>
+                        <p style="margin: 0; font-size: 0.9em; color: #666;">United States of America</p>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div style="text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 30px;">
+                    <h1 style="margin: 0; font-size: 1.8em; color: #000;">Extrait de casier judiciaire : <span id="record-name-header">NOM PRENOM</span></h1>
+                </div>
+
+                <!-- Certification Info -->
+                <div style="margin-bottom: 40px; font-size: 1em; color: #444; line-height: 1.6;">
+                    <p style="margin: 0;">Le <span id="record-date-now">DATE</span></p>
+                    <p style="margin: 0;">Nous, San Andreas Police Department, certifions l'extrait du casier judiciaire de Mr/Mme <span id="record-name-body">NOM PRENOM</span></p>
+                </div>
+
+                <!-- Content -->
+                <h3 style="margin-bottom: 15px; color: #333; font-size: 1.1em;">Faits :</h3>
+                <div id="convictions-list" style="min-height: 200px; margin-bottom: 50px;">
+                    <!-- Content injected here -->
+                </div>
+
+                <!-- Signature -->
+                <div style="margin-top: 50px;">
+                    <p id="record-signature" style="font-family: 'Dancing Script', cursive; font-size: 2em; margin: 0 0 5px 0; color: #000;">Signature</p>
+                    <p style="font-size: 0.9em; color: #999; text-transform: uppercase;">San Andreas Police Department</p>
+                </div>
+
+                <!-- Actions (No Print) -->
+                <div class="no-print-actions" style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; text-align: right;">
+                    <button class="action-btn" onclick="duplicateCriminalRecord()" style="background: #4c566a; margin-right: 10px;">Dupliquer</button>
+                    <button class="action-btn hide-on-paper" onclick="openNewConvictionModal()" style="background: #2e3440;">+ Ajouter Condamnation</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="conviction-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('conviction-modal')">&times;</span>
+                <h2>Ajouter Condamnation</h2>
+                <input type="hidden" id="conviction-target-id">
+                <input type="text" id="conviction-offense" placeholder="Infraction">
+                <input type="text" id="conviction-sentence" placeholder="Peine (ex: 500$ + 10 mois)">
+                <button onclick="submitConviction()">Enregistrer</button>
+            </div>
+        </div>
+
+        <!-- Traffic Ticket Modal -->
+        <div id="traffic-ticket-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 600px;">
+                <span class="close-btn" onclick="closeModal('traffic-ticket-modal')">&times;</span>
+                <h2 style="border-bottom: 1px solid #4c566a; padding-bottom: 10px; margin-bottom: 15px;">Creer un ticket routier</h2>
+                
+                <label style="color: #eceff4; margin-bottom: 5px; display: block;">Photo</label>
+                <div id="ticket-photo-area" contenteditable="true" onpaste="handleTicketPhotoPaste(event)" class="photo-paste-area">
+                    Coller une image (CTRL + V)
+                </div>
+                <input type="hidden" id="ticket-photo-url">
+
+                <label style="color: #eceff4; margin-bottom: 5px; display: block;">Date et heure</label>
+                <input type="text" id="ticket-date" readonly style="background: #37465b; color: white; margin-bottom: 15px; width: 100%; border: 1px solid #4c566a; padding: 10px; border-radius: 4px;">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label style="color: #eceff4; margin-bottom: 5px; display: block;">Plaque d'immatriculation *</label>
+                        <input type="text" id="ticket-plate" style="background: #37465b; color: white; width: 100%; border: 1px solid #4c566a; padding: 10px; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label style="color: #eceff4; margin-bottom: 5px; display: block;">Localisation *</label>
+                        <input type="text" id="ticket-location" style="background: #37465b; color: white; width: 100%; border: 1px solid #4c566a; padding: 10px; border-radius: 4px;">
+                    </div>
+                </div>
+
+                <label style="color: #eceff4; margin-bottom: 5px; display: block;">Charges associees</label>
+                <select id="ticket-charges-select" onchange="addTicketCharge(this.value)" style="background: #37465b; color: white; width: 100%; border: 1px solid #4c566a; padding: 10px; border-radius: 4px; margin-bottom: 10px;">
+                    <option value="">Selectionnez les charges...</option>
+                </select>
+                
+                <div id="selected-charges-container" style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px;">
+                    <!-- Chips for selected charges -->
+                </div>
+
+                <button class="blue-btn" style="width: 100%; padding: 10px; font-size: 1.1em;" onclick="submitTrafficTicket()">Ajouter le traffic ticket</button>
+            </div>
+        </div>
+
+        <!-- Ticket Details Modal -->
+        <div id="ticket-details-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 800px; background: transparent; box-shadow: none; padding: 0; position: relative;">
+                <span class="close-btn" onclick="closeModal('ticket-details-modal')" style="color: #333; position: absolute; right: 10px; top: 10px; font-size: 30px; z-index: 100; cursor: pointer; background: rgba(255,255,255,0.8); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">&times;</span>
+                <div id="ticket-details-content"></div>
+            </div>
+        </div>
+
+        <!-- Officer Profile Edit Modal -->
+        <div id="officer-profile-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 600px;">
+                <span class="close-btn" onclick="closeModal('officer-profile-modal')">&times;</span>
+                <h2>Modifier votre profil</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Matricule</label>
+                        <input type="text" id="edit-matricule">
+                    </div>
+                    <div class="form-group">
+                        <label>Prenom</label>
+                        <input type="text" id="edit-firstname">
+                    </div>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" id="edit-lastname">
+                    </div>
+                    <div class="form-group">
+                        <label>Date de naissance</label>
+                        <input type="text" id="edit-dob" placeholder="YYYY-MM-DD">
+                    </div>
+                    <div class="form-group">
+                        <label>Telephone</label>
+                        <input type="text" id="edit-phone">
+                    </div>
+                    <!-- Email is generated, so not editable here, but maybe display it? User screen had "Email (app telephone)" -->
+                    <div class="form-group">
+                        <label>Email (Genere)</label>
+                        <input type="text" id="edit-email" readonly style="background: #2e3440; cursor: not-allowed; color: #888;">
+                    </div>
+                </div>
+                <button onclick="submitOfficerProfile()" style="margin-top: 20px; width: 100%;">Modifier vos informations</button>
+            </div>
+        </div>
+
+        <!-- Citizen Edit Modal -->
+        <div id="citizen-edit-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 600px;">
+                <span class="close-btn" onclick="closeModal('citizen-edit-modal')">&times;</span>
+                <h2>Modifier Fiche Citoyen</h2>
+                <input type="hidden" id="edit-citizen-identifier">
+                <input type="hidden" id="edit-citizen-photo">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Prenom</label>
+                        <input type="text" id="edit-citizen-firstname">
+                    </div>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" id="edit-citizen-lastname">
+                    </div>
+                    <div class="form-group">
+                        <label>Date de naissance</label>
+                        <input type="text" id="edit-citizen-dob">
+                    </div>
+                    <div class="form-group">
+                        <label>Sexe</label>
+                        <input type="text" id="edit-citizen-sex">
+                    </div>
+                    <div class="form-group">
+                        <label>Telephone</label>
+                        <input type="text" id="edit-citizen-phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Taille</label>
+                        <input type="text" id="edit-citizen-height">
+                    </div>
+                    <div class="form-group">
+                        <label>Metier</label>
+                        <input type="text" id="edit-citizen-job">
+                    </div>
+                    <div class="form-group">
+                        <label>Permis</label>
+                        <input type="text" id="edit-citizen-licenses">
+                    </div>
+                    <div class="form-group">
+                        <label>Poids</label>
+                        <input type="text" id="edit-citizen-weight" placeholder="Ex: 80 kg">
+                    </div>
+                    <div class="form-group">
+                        <label>Adresse</label>
+                        <input type="text" id="edit-citizen-address">
+                    </div>
+                    <div class="form-group">
+                        <label>Ethnie</label>
+                        <input type="text" id="edit-citizen-ethnicity">
+                    </div>
+                    <div class="form-group">
+                        <label>Couleur cheveux</label>
+                        <input type="text" id="edit-citizen-hair-color">
+                    </div>
+                    <div class="form-group">
+                        <label>Couleur yeux</label>
+                        <input type="text" id="edit-citizen-eye-color">
+                    </div>
+                    <div class="form-group">
+                        <label>Appartenance</label>
+                        <input type="text" id="edit-citizen-affiliation">
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <label for="edit-citizen-is-dead" style="margin: 0;">Decede</label>
+                        <input type="checkbox" id="edit-citizen-is-dead" style="width: auto;">
+                        
+                        <label for="edit-citizen-is-wanted" style="margin: 0; margin-left: 15px;">Wanted</label>
+                        <input type="checkbox" id="edit-citizen-is-wanted" style="width: auto;">
+
+                        <label for="edit-citizen-ppa" style="margin: 0; margin-left: 15px;">PPA Civil</label>
+                        <input type="checkbox" id="edit-citizen-ppa" style="width: auto;">
+                    </div>
+                </div>
+                <button onclick="submitCitizenEdit()" style="margin-top: 20px; width: 100%;">Enregistrer les modifications</button>
+            </div>
+        </div>
+
+        <!-- Mugshot Update Modal -->
+        <div id="mugshot-update-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 500px;">
+                <span class="close-btn" onclick="closeModal('mugshot-update-modal')">&times;</span>
+                <h2>Modifier la Photo</h2>
+                <div class="form-group">
+                    <label>URL de la photo (Lien direct JPG/PNG)</label>
+                    <input type="text" id="mugshot-url-input" placeholder="https://exemple.com/photo.jpg" oninput="updateMugshotPreview(this.value)">
+                </div>
+                <div style="margin-top: 15px; text-align: center;">
+                    <img id="mugshot-preview" src="" style="max-width: 200px; max-height: 200px; border-radius: 50%; border: 2px solid #4c566a; display: none;">
+                </div>
+                <button onclick="submitMugshotUpdate()" style="margin-top: 20px; width: 100%;">Valider</button>
+            </div>
+        </div>
+
+        <!-- Full Screen Photo Modal -->
+        <div id="full-screen-photo-modal" class="modal" style="display: none; background: rgba(0,0,0,0.95); z-index: 10000; align-items: center; justify-content: center;">
+            <div style="position: relative; width: 90%; height: 90%; display: flex; align-items: center; justify-content: center;">
+                <span class="close-btn" onclick="closeModal('full-screen-photo-modal')" style="position: absolute; top: -40px; right: 0; font-size: 40px; color: white;">&times;</span>
+                <img id="full-screen-photo-img" style="max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 0 20px rgba(0,0,0,0.5);" src="">
+            </div>
+        </div>
+
+        <!-- Vehicle Details Modal -->
+        <div id="vehicle-details-modal" class="modal" style="display: none; align-items: center; justify-content: center;">
+            <div class="modal-content" style="width: 800px; background-color: #2e3440; color: #eceff4; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                <span class="close-btn" onclick="closeModal('vehicle-details-modal')">&times;</span>
+                <h2 style="border-bottom: 1px solid #4c566a; padding-bottom: 10px; margin-top: 0;">Fiche Véhicule</h2>
+                
+                <div style="display: flex; gap: 20px;">
+                    <!-- Left Column: Photo -->
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                        <img id="vehicle-detail-image" src="assets/logo.png" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px; border: 2px solid #4c566a; margin-bottom: 10px; background: #1a1a1a;">
+                        <input type="text" id="vehicle-detail-photo-url" class="dark-input" placeholder="URL de la photo (JPG/PNG)" style="width: 100%; margin-bottom: 10px;">
+                        <button class="action-btn" onclick="saveVehiclePhoto()" style="width: 100%;">Sauvegarder Photo</button>
+                    </div>
+
+                    <!-- Right Column: Info -->
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label style="color: #81a1c1; font-size: 0.9em; display: block; margin-bottom: 5px;">Propriétaire</label>
+                            <div id="vehicle-detail-owner" style="font-weight: bold; font-size: 1.1em; background: #3b4252; padding: 8px; border-radius: 4px;">Chargement...</div>
+                        </div>
+                        <div>
+                            <label style="color: #81a1c1; font-size: 0.9em; display: block; margin-bottom: 5px;">Plaque</label>
+                            <div id="vehicle-detail-plate" style="font-weight: bold; font-size: 1.1em; background: #3b4252; padding: 8px; border-radius: 4px;">Chargement...</div>
+                        </div>
+                        <div>
+                            <label style="color: #81a1c1; font-size: 0.9em; display: block; margin-bottom: 5px;">Modèle</label>
+                            <div id="vehicle-detail-model" style="font-weight: bold; font-size: 1.1em; background: #3b4252; padding: 8px; border-radius: 4px;">Chargement...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+        <!-- Weapon Action Menu -->
+        <div id="weapon-context-menu" style="display: none; position: absolute; background: #2e3440; border: 1px solid #4c566a; border-radius: 4px; z-index: 2000; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 150px;">
+            <div id="weapon-menu-status" style="padding: 10px 15px; cursor: pointer; color: #eceff4; border-bottom: 1px solid #3b4252; transition: background 0.2s;" onmouseover="this.style.background='#3b4252'" onmouseout="this.style.background='transparent'" onclick="toggleWeaponStatusFromMenu()">
+                Changer statut
+            </div>
+        </div>
+
+    </body>
+    </html>

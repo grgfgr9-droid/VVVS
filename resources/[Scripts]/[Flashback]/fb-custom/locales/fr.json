@@ -1,0 +1,8 @@
+{
+    "be_in_car": "Vous devez être dans un véhicule",
+    "debug_print_locales": "La langue choisie sur le serveur est: %s",
+    "debug_print_locales_loaded" : "Configuration chargée avec succès !",
+    "validation" : "Vous avez reçu une validation de %s",
+    "already_open" : "Le menu est deja ouvert",
+    "wait" : "Veuillez patienter un %s secondes.. !"
+}

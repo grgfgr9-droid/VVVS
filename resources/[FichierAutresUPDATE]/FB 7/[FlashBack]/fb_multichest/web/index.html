@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Gestion des Casiers</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  </head>
+
+  <body>
+    <div id="ui-container" class="container" style="display: none;">
+      <input
+        type="text"
+        id="search"
+        class="search-bar"
+        placeholder="Rechercher un casier..."
+      />
+      <div class="frame" id="frame"></div>
+      <div class="gestion-container hidden" id="gestion-container">
+        <div class="div">
+          <div class="div-2">
+            <div class="text-wrapper">Nom</div>
+            <input type="text" class="rectangle" id="nom" />
+          </div>
+          <div class="div-2">
+            <div class="text-wrapper">Code</div>
+            <input type="text" class="rectangle" id="code" maxlength="4" />
+          </div>
+          <div class="div-3">
+            <div class="text-wrapper">Note</div>
+            <input type="text" class="rectangle" id="note" />
+          </div>
+          <div class="div-4">
+            <div class="frame-wrapper">
+              <div class="div-5" id="valider-btn">
+                            <i class="fas fa-check"></i>
+                            <div class="text-wrapper-2">Valider</div>
+                        </div>
+                        <div class="div-5" id="edit-btn" style="display:none; background-color: #f39c12;">
+                            <i class="fas fa-edit"></i>
+                            <div class="text-wrapper-2">Modifier</div>
+                        </div>
+            </div>
+            <div class="div-wrapper">
+              <div class="text-wrapper-3" id="create-key-button">
+                Créer une clef
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="keypad-container" class="keypad-container hidden">
+        <div class="keypad">
+          <input type="password" id="keypad-code" readonly />
+          <div class="keypad-buttons">
+            <button onclick="enterKey('1')">1</button>
+            <button onclick="enterKey('2')">2</button>
+            <button onclick="enterKey('3')">3</button>
+            <button onclick="enterKey('4')">4</button>
+            <button onclick="enterKey('5')">5</button>
+            <button onclick="enterKey('6')">6</button>
+            <button onclick="enterKey('7')">7</button>
+            <button onclick="enterKey('8')">8</button>
+            <button onclick="enterKey('9')">9</button>
+            <button onclick="clearKey()">C</button>
+            <button onclick="enterKey('0')">0</button>
+            <button onclick="submitKey()">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
